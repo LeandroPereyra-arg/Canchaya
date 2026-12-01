@@ -4,6 +4,7 @@ Sistema web de reservas de canchas deportivas, hecho con **Vue 3**, **Vite** y *
 
 - [Documentación técnica](docs/DOCUMENTACION_TECNICA.md): arquitectura, carpetas, vistas y componentes, base de datos, permisos e instalación.
 - [Manual de usuario](docs/MANUAL_DE_USUARIO.md): cómo usar CanchaYa como visitante, cliente, encargado y administrador.
+- [Todas las entregas del proyecto](docs/README.md): las etapas 1 a 9 en PDF.
 
 ## Novedades de la versión 1.1
 

@@ -22,6 +22,7 @@
 
 
 
+
 -- #####################################################################
 -- PARTE 1: 01_esquema.sql
 -- #####################################################################
@@ -1270,7 +1271,8 @@ alter publication supabase_realtime add table public.reservas, public.pagos, pub
 --    encargado registra la seña y confirma. Si no se paga a tiempo, la
 --    reserva se cancela sola y el turno se libera.
 -- 3. El administrador puede restablecer la contraseña de una cuenta
---    (cuando el correo de recuperación no llega).
+--    (cuando el correo de recuperación no llega), y el nombre de cada
+--    cuenta se ve en el panel de Supabase.
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
@@ -1565,10 +1567,71 @@ end;
 $$;
 
 -- ---------------------------------------------------------------------
+-- 3b. Nombre visible en el panel de Supabase (Authentication › Users)
+-- ---------------------------------------------------------------------
+-- El panel muestra la columna «Display name» a partir de los metadatos de
+-- la cuenta (display_name, full_name o name). La app guarda el nombre en
+-- perfiles; este disparador lo copia a los metadatos cada vez que se crea
+-- o cambia, así el panel muestra el mismo nombre que la app.
+create or replace function public.copiar_nombre_a_auth()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  update auth.users
+     set raw_user_meta_data = coalesce(raw_user_meta_data, '{}'::jsonb)
+           || jsonb_build_object('display_name', new.nombre, 'full_name', new.nombre, 'name', new.nombre)
+   where id = new.id
+     and coalesce(raw_user_meta_data ->> 'display_name', '') is distinct from new.nombre;
+  return null;
+end;
+$$;
+
+drop trigger if exists al_guardar_perfil_copiar_nombre on public.perfiles;
+create trigger al_guardar_perfil_copiar_nombre
+  after insert or update of nombre on public.perfiles
+  for each row execute function public.copiar_nombre_a_auth();
+
+-- Supabase Auth reescribe los metadatos al terminar el registro (agrega
+-- email_verified). Este otro disparador, en auth.users, vuelve a completar
+-- el nombre visible cada vez que se guardan los metadatos.
+create or replace function public.completar_nombre_visible()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_nombre text := coalesce((select nombre from public.perfiles where id = new.id), nullif(btrim(new.raw_user_meta_data ->> 'nombre'), ''));
+begin
+  if v_nombre is not null and coalesce(new.raw_user_meta_data ->> 'display_name', '') is distinct from v_nombre then
+    new.raw_user_meta_data := coalesce(new.raw_user_meta_data, '{}'::jsonb)
+      || jsonb_build_object('display_name', v_nombre, 'full_name', v_nombre, 'name', v_nombre);
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists antes_de_guardar_usuario_nombre on auth.users;
+create trigger antes_de_guardar_usuario_nombre
+  before insert or update of raw_user_meta_data on auth.users
+  for each row execute function public.completar_nombre_visible();
+
+-- Cuentas que ya existían
+update auth.users u
+   set raw_user_meta_data = coalesce(u.raw_user_meta_data, '{}'::jsonb)
+         || jsonb_build_object('display_name', p.nombre, 'full_name', p.nombre, 'name', p.nombre)
+  from public.perfiles p
+ where p.id = u.id
+   and coalesce(u.raw_user_meta_data ->> 'display_name', '') is distinct from p.nombre;
+
+-- ---------------------------------------------------------------------
 -- 4. Permisos
 -- ---------------------------------------------------------------------
 grant select on public.reservas_detalle to authenticated;
-revoke execute on function public.calcular_sena(), public.proteger_sena(), public.vencer_senas(),
+revoke execute on function public.calcular_sena(), public.proteger_sena(), public.vencer_senas(), public.copiar_nombre_a_auth(), public.completar_nombre_visible(),
   public.informar_sena(uuid, text), public.admin_restablecer_clave(uuid, text),
   public.reporte_canchas(date, date, uuid) from public, anon, authenticated;
 grant execute on function public.informar_sena(uuid, text) to authenticated;
