@@ -1,0 +1,45 @@
+# Publica CanchaYa en GitHub Pages en cada push a main.
+#
+# Compila la app (con la configuración pública de .env.production) y deja el
+# resultado en la rama gh-pages, que es la que sirve GitHub Pages
+# (Settings › Pages › Deploy from a branch › gh-pages / root).
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compilar para la subcarpeta del repositorio
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+      # GitHub Pages no conoce las rutas de Vue Router: si alguien abre
+      # /canchas/… directamente, sirve 404.html, que es la misma app.
+      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      - name: Subir a la rama gh-pages
+        run: |
+          cd dist
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publicación de ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

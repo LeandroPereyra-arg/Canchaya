@@ -1,0 +1,368 @@
+{
+  "fecha": "2026-11-27T12:52:33.295Z",
+  "accesibilidad": [
+    {
+      "pantalla": "Inicio",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Catálogo",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Cancha y calendario",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Iniciar sesión",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Crear cuenta",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Privacidad",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Mis reservas",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Mi perfil",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Agenda del día",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Nueva reserva manual",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Bloqueos",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Panel de administración",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Canchas (administración)",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Usuarios",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Reportes",
+      "violaciones": []
+    }
+  ],
+  "adaptable": [
+    {
+      "ancho": 360,
+      "pantalla": "Inicio",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 3
+    },
+    {
+      "ancho": 360,
+      "pantalla": "Catálogo",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 9
+    },
+    {
+      "ancho": 360,
+      "pantalla": "Cancha y calendario",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 1
+    },
+    {
+      "ancho": 360,
+      "pantalla": "Mis reservas",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 360,
+      "pantalla": "Agenda del día",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 360,
+      "pantalla": "Usuarios",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 360,
+      "pantalla": "Reportes",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 768,
+      "pantalla": "Inicio",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 4
+    },
+    {
+      "ancho": 768,
+      "pantalla": "Catálogo",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 9
+    },
+    {
+      "ancho": 768,
+      "pantalla": "Cancha y calendario",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 1
+    },
+    {
+      "ancho": 768,
+      "pantalla": "Mis reservas",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 768,
+      "pantalla": "Agenda del día",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 1
+    },
+    {
+      "ancho": 768,
+      "pantalla": "Usuarios",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 768,
+      "pantalla": "Reportes",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 1024,
+      "pantalla": "Inicio",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 2
+    },
+    {
+      "ancho": 1024,
+      "pantalla": "Catálogo",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 9
+    },
+    {
+      "ancho": 1024,
+      "pantalla": "Cancha y calendario",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 1
+    },
+    {
+      "ancho": 1024,
+      "pantalla": "Mis reservas",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 1024,
+      "pantalla": "Agenda del día",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 1
+    },
+    {
+      "ancho": 1024,
+      "pantalla": "Usuarios",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 1024,
+      "pantalla": "Reportes",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 1366,
+      "pantalla": "Inicio",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 4
+    },
+    {
+      "ancho": 1366,
+      "pantalla": "Catálogo",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 9
+    },
+    {
+      "ancho": 1366,
+      "pantalla": "Cancha y calendario",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 1
+    },
+    {
+      "ancho": 1366,
+      "pantalla": "Mis reservas",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 1366,
+      "pantalla": "Agenda del día",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 1
+    },
+    {
+      "ancho": 1366,
+      "pantalla": "Usuarios",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 1366,
+      "pantalla": "Reportes",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 1920,
+      "pantalla": "Inicio",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 4
+    },
+    {
+      "ancho": 1920,
+      "pantalla": "Catálogo",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 9
+    },
+    {
+      "ancho": 1920,
+      "pantalla": "Cancha y calendario",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 1
+    },
+    {
+      "ancho": 1920,
+      "pantalla": "Mis reservas",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 1920,
+      "pantalla": "Agenda del día",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 1
+    },
+    {
+      "ancho": 1920,
+      "pantalla": "Usuarios",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    },
+    {
+      "ancho": 1920,
+      "pantalla": "Reportes",
+      "desplazamientoHorizontal": 0,
+      "controlesChicos": 0
+    }
+  ],
+  "rendimiento": [
+    {
+      "pantalla": "Inicio",
+      "promedioMs": 279,
+      "maximoMs": 327,
+      "consultas": 9
+    },
+    {
+      "pantalla": "Catálogo",
+      "promedioMs": 967,
+      "maximoMs": 998,
+      "consultas": 3
+    },
+    {
+      "pantalla": "Calendario de una cancha (RNF06: < 2 s)",
+      "promedioMs": 975,
+      "maximoMs": 1030,
+      "consultas": 3
+    },
+    {
+      "pantalla": "Mis reservas",
+      "promedioMs": 433,
+      "maximoMs": 446,
+      "consultas": 3
+    },
+    {
+      "pantalla": "Agenda del día",
+      "promedioMs": 1783,
+      "maximoMs": 2470,
+      "consultas": 6
+    },
+    {
+      "pantalla": "Panel de administración",
+      "promedioMs": 1440,
+      "maximoMs": 1467,
+      "consultas": 7
+    },
+    {
+      "pantalla": "Reportes",
+      "promedioMs": 1436,
+      "maximoMs": 1445,
+      "consultas": 4
+    }
+  ],
+  "errores": [
+    {
+      "caso": "Catálogo sin conexión",
+      "mensaje": "No pudimos cargar la información No pudimos conectarnos con el servidor. Revisá tu conexión e intentá de nuevo. Reintentar",
+      "reintentar": true,
+      "recupera": true
+    },
+    {
+      "caso": "Calendario sin conexión",
+      "mensaje": "No pudimos cargar la información No pudimos conectarnos con el servidor. Revisá tu conexión e intentá de nuevo. Reintentar",
+      "reintentar": true,
+      "recupera": true
+    },
+    {
+      "caso": "Mis reservas sin conexión",
+      "mensaje": "No pudimos cargar la información No pudimos conectarnos con el servidor. Revisá tu conexión e intentá de nuevo. Reintentar",
+      "reintentar": true,
+      "recupera": true
+    },
+    {
+      "caso": "Agenda sin conexión",
+      "mensaje": "No pudimos cargar la información No pudimos conectarnos con el servidor. Revisá tu conexión e intentá de nuevo. Reintentar",
+      "reintentar": true,
+      "recupera": true
+    },
+    {
+      "caso": "Usuarios sin conexión",
+      "mensaje": "No pudimos cargar la información No pudimos conectarnos con el servidor. Revisá tu conexión e intentá de nuevo. Reintentar",
+      "reintentar": true,
+      "recupera": true
+    }
+  ],
+  "teclado": [
+    {
+      "prueba": "Elegir un turno y continuar solo con el teclado",
+      "tabsHastaElTurno": 18,
+      "focoVisible": true,
+      "turnoSeleccionado": true,
+      "llegoAIngresar": true
+    },
+    {
+      "prueba": "Recorrer un cuadro de diálogo con Tab y Mayús+Tab y cerrarlo con Escape",
+      "vecesFueraDelDialogo": 0,
+      "cierraConEscape": true,
+      "focoVuelveAlBoton": true
+    }
+  ]
+}

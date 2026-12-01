@@ -1,0 +1,22 @@
+# Integración continua: en cada push o pull request se instalan las
+# dependencias, se corren las pruebas automáticas y se compila la app.
+name: Pruebas y compilación
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pruebas de servicios, utilidades y composables (Vitest)
+        run: npm test
+      - name: Compilación de producción
+        run: npm run build

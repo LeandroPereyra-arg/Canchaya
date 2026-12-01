@@ -1,0 +1,105 @@
+@import './tokens.css';
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+  font-variant-numeric: tabular-nums;   /* horarios y precios alineados */
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 639px) {
+  body { font-size: 16px; }             /* 16 px en celular, evita el zoom de iOS en campos */
+}
+
+h1, h2, h3, h4 { font-family: var(--fuente-titulos); color: var(--pizarra); margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: clamp(20px, 2.6vw, 24px); font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+p { margin: 0 0 0.75em; }
+
+a { color: var(--verde); text-decoration: none; font-weight: 500; }
+a:hover { color: var(--verde-oscuro); text-decoration: underline; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; box-shadow: var(--anillo-foco); }
+
+img, svg { display: block; max-width: 100%; }
+
+/* ---------- Estructura ---------- */
+.contenedor { width: 100%; max-width: var(--ancho-max); margin: 0 auto; padding: 0 20px; }
+@media (min-width: 1024px) { .contenedor { padding: 0 40px; } }
+
+.pagina { padding: 24px 0 48px; }
+
+.encabezado-pagina { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; margin-bottom: 20px; }
+.encabezado-pagina p { margin: 4px 0 0; color: var(--texto-2); }
+
+.migas { font-size: 13.5px; color: var(--texto-2); margin-bottom: 6px; }
+.migas a { color: var(--texto-2); font-weight: 400; }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra);
+}
+.tarjeta-cuerpo { padding: 18px 20px; }
+.tarjeta-titulo { font-size: 17px; font-weight: 700; margin: 0 0 12px; color: var(--pizarra); }
+
+/* ---------- Chips ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px;
+  background: #eef2ef; color: #3e4943;
+  font-size: 12.5px; font-weight: 500; white-space: nowrap;
+}
+
+/* ---------- Utilidades ---------- */
+.muted { color: var(--texto-2); }
+.fila { display: flex; align-items: center; gap: 10px; }
+.fila-espaciada { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.envolver { flex-wrap: wrap; }
+.pila > * + * { margin-top: 12px; }
+.grilla-2 { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .grilla-2 { grid-template-columns: 1fr 1fr; } }
+.texto-derecha { text-align: right; }
+.negrita { font-weight: 700; }
+.pequeno { font-size: 13px; }
+.oculto-visual {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.solo-movil { display: none; }
+@media (max-width: 767px) {
+  .solo-escritorio { display: none !important; }
+  .solo-movil { display: initial; }
+}
+
+/* ---------- Tablas ---------- */
+.tabla { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.tabla th {
+  text-align: left; font-size: 12.5px; font-weight: 600; color: var(--texto-2);
+  padding: 10px 12px; background: #f8faf8; border-bottom: 1px solid var(--borde); white-space: nowrap;
+}
+.tabla td { padding: 11px 12px; border-bottom: 1px solid #edf1ee; vertical-align: middle; }
+.tabla tr:last-child td { border-bottom: none; }
+
+/* ---------- Animaciones ---------- */
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes brillo { 0% { background-position: -200px 0; } 100% { background-position: calc(200px + 100%) 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

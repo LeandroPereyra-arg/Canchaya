@@ -1,0 +1,52 @@
+/* Identidad visual de CanchaYa (Etapa 4, sección 7).
+   Todos los colores y medidas salen de estas variables. */
+:root {
+  /* Paleta principal */
+  --verde: #15803d;          /* primario: botones y enlaces (5,0:1 sobre blanco) */
+  --verde-oscuro: #166534;   /* hover y activo */
+  --verde-claro: #dcfce7;
+  --verde-fondo: #f2fbf4;
+  --pizarra: #0f2a3d;        /* secundario: títulos y menú lateral (14,8:1) */
+  --pizarra-suave: #a9bcc9;
+  --lima: #b7e34a;           /* acento: selección y foco, siempre con texto pizarra */
+
+  /* Neutros */
+  --fondo: #f5f7f4;
+  --superficie: #ffffff;
+  --borde: #dce3dd;
+  --borde-fuerte: #c4cec7;
+  --texto: #17201b;          /* 16,7:1 */
+  --texto-2: #56625a;        /* 6,4:1 */
+  --deshabilitado: #e7ebe8;
+
+  /* Mensajes */
+  --error: #b91c1c;
+  --error-fondo: #fef2f2;
+  --error-borde: #f5b5b5;
+  --aviso: #b45309;
+  --aviso-fondo: #fffbeb;
+  --aviso-borde: #f3d38a;
+  --info: #1d4ed8;
+  --info-fondo: #eff6ff;
+
+  /* Estados de reserva: fondo y texto (contraste mayor a 6:1) */
+  --pend-bg: #fef3c7; --pend-tx: #92400e;
+  --conf-bg: #dcfce7; --conf-tx: #166534;
+  --canc-bg: #fee2e2; --canc-tx: #991b1b;
+  --comp-bg: #dbeafe; --comp-tx: #1e40af;
+  --aus-bg: #ffedd5;  --aus-tx: #9a3412;
+  --bloq-bg: #e2e8f0; --bloq-tx: #334155;
+
+  /* Tipografía */
+  --fuente: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fuente-titulos: 'Inter Display', 'Inter', system-ui, sans-serif;
+
+  /* Formas y espaciado */
+  --radio: 8px;
+  --radio-tarjeta: 12px;
+  --sombra: 0 1px 2px rgba(15, 42, 61, 0.06);
+  --sombra-flotante: 0 10px 30px rgba(15, 42, 61, 0.18);
+  --alto-control: 44px;      /* área táctil mínima */
+  --ancho-max: 1200px;
+  --anillo-foco: 0 0 0 3px rgba(183, 227, 74, 0.75);
+}

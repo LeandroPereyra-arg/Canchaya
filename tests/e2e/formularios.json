@@ -1,0 +1,125 @@
+{
+ "fecha": "2026-11-27T12:52:32.861Z",
+ "resultados": [
+  {
+   "formulario": "Iniciar sesión",
+   "descripcion": "Campos vacíos",
+   "datos": "Correo y contraseña vacíos",
+   "esperado": "Correo electrónico: «Ingresá…» · Contraseña: «Ingresá…»",
+   "obtenido": "Correo electrónico: «Ingresá tu correo.» · Contraseña: «Ingresá tu contraseña.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Iniciar sesión",
+   "descripcion": "Correo con formato inválido",
+   "datos": "Correo «martina.correo.com»",
+   "esperado": "Correo electrónico: «formato…»",
+   "obtenido": "Correo electrónico: «El correo no tiene un formato válido.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Crear cuenta",
+   "descripcion": "Contraseña corta y distinta",
+   "datos": "Contraseña «abc» y repetición «abd»",
+   "esperado": "Contraseña: «al menos 8…» · Repetir contraseña: «no coinciden…»",
+   "obtenido": "Contraseña: «La contraseña debe tener al menos 8 caracteres.» · Repetir contraseña: «Las contraseñas no coinciden.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Crear cuenta",
+   "descripcion": "Sin aceptar el uso de datos (Ley 25.326)",
+   "datos": "Datos válidos, casilla sin marcar",
+   "esperado": "Acepto: «aceptar…»",
+   "obtenido": "Acepto que CanchaYa use mis datos solo para gestionar mis reservas (Ley 25.326).: «Tenés que aceptar el uso de tus datos para crear la cuenta.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Crear cuenta",
+   "descripcion": "Nombre de una sola letra y teléfono con letras",
+   "datos": "Nombre «A», teléfono «11-CANCHA»",
+   "esperado": "Nombre y apellido: «nombre completo…» · Teléfono: «teléfono válido…»",
+   "obtenido": "Nombre y apellido: «Escribí tu nombre completo.» · Teléfono: «Ingresá un teléfono válido, solo números (entre 8 y 15 dígitos).» · Acepto que CanchaYa use mis datos solo para gestionar mis reservas (Ley 25.326).: «Tenés que aceptar el uso de tus datos para crear la cuenta.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Recuperar contraseña",
+   "descripcion": "Correo vacío y luego inválido",
+   "datos": "Correo vacío; después «diego@»",
+   "esperado": "Correo electrónico: «formato…»",
+   "obtenido": "Correo electrónico: «El correo no tiene un formato válido.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Mi perfil",
+   "descripcion": "Nombre vacío y teléfono corto",
+   "datos": "Nombre vacío, teléfono «1234»",
+   "esperado": "Nombre y apellido: «Ingresá…» · Teléfono: «teléfono válido…»",
+   "obtenido": "Nombre y apellido: «Ingresá tu nombre y apellido.» · Teléfono: «Ingresá un teléfono válido, solo números (entre 8 y 15 dígitos).»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Bloquear horario",
+   "descripcion": "Sin completar",
+   "datos": "Todo vacío",
+   "esperado": "Cancha: «Elegí la cancha…» · Desde: «hora de inicio…» · Hasta: «hora de fin…»",
+   "obtenido": "Cancha: «Elegí la cancha.» · Desde: «Elegí la hora de inicio.» · Hasta: «Elegí la hora de fin.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Bloquear horario",
+   "descripcion": "Fin antes del inicio y motivo «Otro» sin detalle",
+   "datos": "Desde 20:00, hasta 18:00, motivo Otro",
+   "esperado": "Hasta: «posterior al inicio…» · Detalle: «motivo…»",
+   "obtenido": "Cancha: «Elegí la cancha.» · Hasta: «Tiene que ser posterior al inicio.» · Detalle: «Contá brevemente el motivo.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Nueva reserva manual",
+   "descripcion": "Sin nombre y con teléfono inválido",
+   "datos": "Nombre vacío, teléfono «123»",
+   "esperado": "Nombre: «Ingresá el nombre…» · Teléfono: «teléfono válido…»",
+   "obtenido": "Nombre: «Ingresá el nombre de quien reserva.» · Teléfono: «Ingresá un teléfono válido, solo números (entre 8 y 15 dígitos).»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Cancha (alta)",
+   "descripcion": "Formulario vacío",
+   "datos": "Sin datos",
+   "esperado": "Nombre: «Ingresá el nombre…» · Deporte: «deporte…» · Tipo de piso: «piso…» · Precio por hora: «Ingresá el precio…»",
+   "obtenido": "Nombre: «Ingresá el nombre.» · Deporte: «Elegí el deporte.» · Tipo de piso: «Elegí el tipo de piso.» · Precio por hora ($): «Ingresá el precio por hora.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Cancha (alta)",
+   "descripcion": "Precio en cero",
+   "datos": "Precio $ 0",
+   "esperado": "Precio por hora: «mayor que cero…»",
+   "obtenido": "Nombre: «Ingresá el nombre.» · Deporte: «Elegí el deporte.» · Tipo de piso: «Elegí el tipo de piso.» · Precio por hora ($): «Ingresá un precio mayor que cero.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Cancha (alta)",
+   "descripcion": "Precio fuera de rango",
+   "datos": "Precio $ 2.000.000",
+   "esperado": "Precio por hora: «hasta $ 1.000.000…»",
+   "obtenido": "Nombre: «Ingresá el nombre.» · Deporte: «Elegí el deporte.» · Tipo de piso: «Elegí el tipo de piso.» · Precio por hora ($): «El precio por hora puede ser de hasta $ 1.000.000.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Complejo (alta)",
+   "descripcion": "Correo y teléfono inválidos",
+   "datos": "Teléfono «abc», correo «club@»",
+   "esperado": "Nombre: «Ingresá el nombre…» · Dirección: «Ingresá la dirección…» · Teléfono: «teléfono válido…» · Correo: «formato…»",
+   "obtenido": "Nombre: «Ingresá el nombre.» · Dirección: «Ingresá la dirección.» · Teléfono: «Ingresá un teléfono válido, solo números (entre 8 y 15 dígitos).» · Correo (opcional): «El correo no tiene un formato válido.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Complejo (alta)",
+   "descripcion": "Nombre repetido",
+   "datos": "Nombre «el potrero» (ya existe)",
+   "esperado": "Nombre: «Ya existe un complejo…»",
+   "obtenido": "Nombre: «Ya existe un complejo con ese nombre.»",
+   "estado": "Aprobada"
+  }
+ ]
+}
