@@ -1,6 +1,6 @@
 # CanchaYa – Manual de usuario
 
-*Versión 0.8.0 · 27/11/2026*
+*Versión 1.1 · 01/12/2026*
 
 ## Introducción
 
@@ -19,7 +19,7 @@ Este manual está organizado por tipo de usuario. Cada persona ve solo las opcio
 
 | Estado | Qué significa |
 | --- | --- |
-| Pendiente (reloj de arena, amarillo) | La reserva está hecha y el complejo todavía no la confirmó. El turno ya está ocupado para los demás. |
+| Pendiente (reloj de arena, amarillo) | La reserva está hecha y el complejo todavía no la confirmó. El turno ya está ocupado para los demás. Si el complejo pide seña, falta pagarla. |
 | Confirmada (tilde, verde) | El complejo la confirmó. |
 | Completada (azul) | El cliente asistió. |
 | Ausente (rojo) | El cliente no se presentó. |
@@ -59,6 +59,8 @@ Al tocar **Continuar** sin haber iniciado sesión, la app te pide ingresar o cre
 
 En **Crear cuenta** completá nombre y apellido, teléfono (el complejo te llama a ese número si hay algún cambio), correo y una contraseña de al menos 8 caracteres, repetida. Marcá la casilla de uso de datos; con **Ver cómo usamos tus datos** podés leer la política de privacidad.
 
+La cuenta queda lista enseguida: no hace falta confirmar el correo.
+
 Si algún dato está mal, el campo se marca en rojo con un mensaje debajo que explica qué corregir, y el cursor va al primer campo con error.
 
 ![Crear cuenta e Iniciar sesión.](img/v-registro.jpg) ![Crear cuenta e Iniciar sesión.](img/v-ingresar.jpg)
@@ -69,7 +71,7 @@ Si algún dato está mal, el campo se marca en rojo con un mensaje debajo que ex
 
 En **Ingresar** escribí tu correo y contraseña. Al entrar, cada persona va a su pantalla: el cliente vuelve a donde estaba, el encargado ve la agenda del día y el administrador, el panel de administración.
 
-Si no recordás la contraseña, tocá **Olvidé mi contraseña**, escribí tu correo y abrí el enlace que te llega para elegir una nueva.
+Si no recordás la contraseña, tocá **Olvidé mi contraseña**, escribí tu correo y abrí el enlace que te llega para elegir una nueva. Si el correo no te llega, pedile al complejo o al administrador que te ponga una contraseña temporal (sección 4.4); después la cambiás en **Mi perfil**.
 
 Si ves «Tu cuenta está desactivada», comunicate con el complejo: el administrador la desactivó y no se puede usar hasta que la vuelva a activar.
 
@@ -91,6 +93,8 @@ En el pie de todas las páginas está **Privacidad**: explica qué datos se guar
 
 La reserva queda **Pendiente** hasta que el complejo la confirme, pero el turno ya es tuyo: nadie más puede reservarlo. El precio se calcula con el valor vigente y no cambia aunque después suba.
 
+Si el complejo pide **seña**, el calendario y la confirmación lo avisan antes de reservar, con el monto y el plazo para pagarla (sección 2.3).
+
 Si justo otra persona reservó ese horario antes que vos, aparece «El horario elegido ya está ocupado» con el botón **Elegir otro horario**, que te devuelve al calendario actualizado.
 
 ### 2.2 Mis reservas
@@ -106,19 +110,37 @@ La lista se actualiza sola: cuando el complejo confirma tu reserva o registra un
 
 *Reservas próximas e historial.*
 
-### 2.3 Cancelar una reserva
+### 2.3 Pagar la seña
+
+Algunos complejos piden pagar una parte del turno por adelantado (por ejemplo, el 30 %) para asegurarse de que vayas. En ese caso, en **Mis reservas** la reserva muestra un recuadro amarillo con:
+
+- el monto de la seña y **hasta qué hora** tenés para pagarla;
+- el **alias o CBU** del complejo (con el botón **Copiar**) y el titular de la cuenta;
+- si el complejo tiene uno, el botón **Pagar con Mercado Pago**.
+
+Pagá por transferencia o Mercado Pago, tocá **Ya pagué**, escribí el **número de operación** del comprobante y tocá **Avisar al complejo**. El recuadro pasa a verde: el complejo verifica que el dinero llegó, registra la seña y confirma la reserva (lo ves solo, sin recargar). El resto del turno se paga en el complejo.
+
+**Si no pagás ni avisás dentro del plazo, la reserva se cancela sola** y el turno queda libre para otros. La ves en el Historial con el motivo «la seña no se pagó dentro del plazo».
+
+![La confirmación avisa la seña; en Mis reservas aparecen los datos para pagarla.](img/cp18-confirmar-con-sena.jpg) ![La confirmación avisa la seña; en Mis reservas aparecen los datos para pagarla.](img/cp18-mis-reservas-sena.jpg)
+
+*La confirmación avisa la seña; en Mis reservas aparecen los datos para pagarla.*
+
+### 2.4 Cancelar una reserva
 
 Tocá **Cancelar** en la reserva y confirmá en el cuadro que aparece. Podés cancelar hasta **12 horas antes** del turno. Después de ese plazo el botón dice «Cancelación no disponible»: comunicate con el complejo (su teléfono está en la reserva). Si ya pagaste una seña, arreglá la devolución con el complejo.
 
-### 2.4 Mi perfil y cerrar sesión
+### 2.5 Mi perfil, contraseña y cerrar sesión
 
-En el menú de tu cuenta (arriba a la derecha) está **Mi perfil**, donde podés cambiar tu nombre y teléfono. El correo no se puede cambiar porque es el que usás para ingresar. Desde el mismo menú, o desde el perfil, tocá **Cerrar sesión**.
+En el menú de tu cuenta (arriba a la derecha) está **Mi perfil**, donde podés cambiar tu nombre y teléfono. El correo no se puede cambiar porque es el que usás para ingresar.
 
-![Mi perfil.](img/c-perfil.jpg)
+En **Cambiar contraseña** escribí la nueva dos veces (al menos 8 caracteres) y tocá **Cambiar contraseña**. Usalo también si el administrador te dio una contraseña temporal. Desde el menú de tu cuenta, o desde el perfil, tocá **Cerrar sesión**.
 
-*Mi perfil.*
+![Mi perfil, con el cambio de contraseña.](img/c-perfil-clave.jpg)
 
-### 2.5 Desde el celular
+*Mi perfil, con el cambio de contraseña.*
+
+### 2.6 Desde el celular
 
 La app se adapta a pantallas desde 360 px de ancho. En el celular, el menú se abre con el botón de tres líneas, el calendario muestra los horarios en una columna y el botón **Continuar** queda fijo abajo.
 
@@ -152,7 +174,7 @@ Tocá una reserva de la grilla para ver su panel a la derecha: titular, teléfon
 | **Confirmar reserva** | Si está Pendiente. |
 | **Asistió** / **Ausente** | Si está Confirmada y ya empezó el turno. |
 | **Cancelar reserva** | Si está Pendiente o Confirmada (el encargado no tiene plazo). El cuadro de confirmación recuerda el teléfono del cliente para avisarle. |
-| **Registrar pago** | Si no está cancelada y tiene saldo. |
+| **Registrar seña** / **Registrar pago** | Si no está cancelada y tiene saldo. Dice «Registrar seña» mientras la seña pedida no está paga. |
 | **Ver detalle completo** | Siempre: abre la reserva con su historial de pagos y las observaciones internas. |
 
 Todas las acciones importantes piden confirmación antes de hacerse, y al terminar aparece un aviso abajo («Reserva confirmada», «Pago registrado»…).
@@ -163,7 +185,13 @@ Todas las acciones importantes piden confirmación antes de hacerse, y al termin
 
 ### 3.3 Señas y pagos
 
-En **Registrar pago** elegí el tipo (seña o pago), el monto, el método (efectivo o transferencia) y la fecha. **Usar el saldo completo** completa el monto que falta. El sistema no deja registrar más que el saldo pendiente.
+En **Registrar pago** elegí el tipo (seña o pago), el monto, el método (**efectivo, transferencia, Mercado Pago o tarjeta**) y la fecha; para los métodos que no son efectivo podés anotar el número de operación. **Usar el saldo completo** completa el monto que falta. El sistema no deja registrar más que el saldo pendiente.
+
+**Seña de las reservas en línea.** Si tu complejo pide seña, las reservas que hacen los clientes muestran su estado en el panel: «Seña sin pagar · vence…», o en azul **«El cliente avisó que pagó la seña»** con el número de operación (en la grilla, «Seña informada» o un ícono de pesos). Revisá en la cuenta del complejo que el dinero haya llegado y tocá **Registrar seña**: el formulario ya viene con el monto, el método y el número de operación. Al guardar, la app ofrece confirmar la reserva. Las reservas cuya seña vence sin pagar ni avisar se cancelan solas.
+
+![Reserva con la seña informada por el cliente, lista para registrar.](img/cp18-panel-sena-informada.jpg)
+
+*Reserva con la seña informada por el cliente, lista para registrar.*
 
 Si un pago se cargó mal, tocá **Anular** al lado del pago (en el panel o en el detalle). Los pagos no se borran: quedan anulados para que el historial sea completo, y el saldo se recalcula.
 
@@ -211,9 +239,11 @@ Muestra los indicadores del día de todos los complejos, accesos a cada sección
 
 Lista de complejos con búsqueda, filtro por estado y orden por cualquier columna. **Nuevo complejo** pide nombre (no puede repetirse), dirección, teléfono y correo opcional. Para dar de baja un complejo, editalo y desmarcá **Complejo activo**: deja de verse en el catálogo pero conserva su historial. No se puede dar de baja si tiene reservas futuras.
 
-![Complejos.](img/a-complejos.jpg)
+**Seña para reservas en línea.** En el mismo formulario elegí qué porcentaje del turno se paga por adelantado (o «No pedir seña»), el plazo para pagarla (de 30 minutos a 24 horas), el alias o CBU, el titular y, si querés, un link de pago de Mercado Pago. Si se pide seña, hace falta el alias o el link. Los cambios valen para las reservas nuevas. Las reservas manuales que carga el personal no piden seña.
 
-*Complejos.*
+![Complejos y configuración de la seña.](img/a-complejos.jpg) ![Complejos y configuración de la seña.](img/a-complejo-sena.jpg)
+
+*Complejos y configuración de la seña.*
 
 ### 4.3 Canchas, horarios y precios
 
@@ -233,6 +263,8 @@ Lista de todas las cuentas con búsqueda por nombre, correo o teléfono, filtro 
 - Cambiar el rol: **Cliente**, **Encargado** (hay que elegir su complejo) o **Administrador**.
 - **Desactivar** una cuenta: la persona ya no puede ingresar, pero su historial se conserva. Se puede volver a activar.
 
+**Restablecer contraseña.** Si alguien no puede recuperar su contraseña por correo, editá su cuenta y tocá **Restablecer contraseña**. La app genera una contraseña temporal (por ejemplo, «Cancha-4821!») que se muestra una sola vez: pasásela por un medio privado y pedile que la cambie en Mi perfil. Tu propia contraseña la cambiás desde Mi perfil.
+
 Antes de guardar, un cuadro **¿Guardar los cambios?** describe el cambio (por ejemplo, que la cuenta de Ana Ruiz pasa a ser Encargado de Club Norte); **Volver** no guarda nada. Tu propia cuenta no se puede editar desde acá (dice «Tu cuenta» en lugar de **Editar**), para que no te quites el acceso por error.
 
 Las cuentas nuevas del personal se crean primero como cuentas comunes (el encargado se registra en **Crear cuenta**) y después el administrador les asigna el rol.
@@ -245,7 +277,7 @@ Las cuentas nuevas del personal se crean primero como cuentas comunes (el encarg
 
 Elegí un período (**Últimos 7 días**, **Este mes**, **Próximos 7 días** o fechas a mano) y, si querés, un complejo. El reporte muestra:
 
-- Indicadores del período: ocupación, reservas (sin contar las canceladas), total cobrado y cuánto fue en efectivo y por transferencia.
+- Indicadores del período: ocupación, reservas (sin contar las canceladas), total cobrado y cuánto fue en efectivo, transferencia, Mercado Pago y tarjeta.
 - Una tabla por cancha con horas disponibles y reservadas, ocupación, ingresos y saldo, ordenable por cualquier columna.
 - Un mapa de ocupación por día de la semana y franja horaria (mañana, tarde y noche): cuanto más verde, más ocupada.
 
@@ -261,6 +293,8 @@ Elegí un período (**Últimos 7 días**, **Este mes**, **Próximos 7 días** o 
 | «Correo o contraseña incorrectos» | El correo o la contraseña no coinciden. | Revisalos o usá **Olvidé mi contraseña**. |
 | «Tu cuenta está desactivada» | El administrador desactivó la cuenta. | Comunicate con el complejo. |
 | «Cancelación no disponible» | Faltan menos de 12 h para el turno. | Llamá al complejo. |
+| «Se canceló sola: la seña no se pagó dentro del plazo» | Venció el plazo para pagar o avisar la seña. | Si ya habías pagado, comunicate con el complejo; si no, volvé a reservar. |
+| «Venció el plazo para pagar la seña» al tocar Avisar al complejo | El plazo terminó antes de avisar. | Comunicate con el complejo con el comprobante. |
 | «El monto no puede superar el saldo» | El pago es mayor a lo que falta pagar. | Corregí el monto o usá **Usar el saldo completo**. |
 | «Hay N reservas activas en esa franja» | Se intentó bloquear un horario con reservas. | Cancelá esas reservas avisando a los clientes, o elegí otro horario. |
 | «No pudimos cargar la información» | Se cortó la conexión a internet o el servidor no respondió. | Revisá la conexión y tocá **Reintentar**. |

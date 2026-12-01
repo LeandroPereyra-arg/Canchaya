@@ -99,6 +99,15 @@ with controles (orden, control, regla, problemas) as (
          (select count(*) from information_schema.role_table_grants
            where table_schema = 'public' and table_name in ('reservas', 'pagos')
              and grantee in ('anon', 'authenticated') and privilege_type = 'DELETE')
+  union all
+  -- Script 09: pg_cron cancela cada minuto las señas vencidas (se da 5 min de margen)
+  select 24, 'Reservas pendientes con la seña vencida hace más de 5 minutos, sin pagar ni informar', 'Seña (09)',
+         (select count(*) from public.reservas_detalle
+           where estado = 'pendiente' and sena_estado = 'pendiente' and sena_vence < now() - interval '5 minutes')
+  union all
+  select 25, 'Reservas con seña mayor que el precio o sin fecha de vencimiento', 'Seña (09)',
+         (select count(*) from public.reservas
+           where sena_requerida is not null and (sena_requerida > precio_total or sena_vence is null))
 )
 select orden, control, regla, problemas,
        case when problemas = 0 then 'Correcto' else 'Revisar' end as resultado,

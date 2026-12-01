@@ -33,6 +33,7 @@ async function enviar () {
   <TarjetaAcceso titulo="Recuperar contraseña" bajada="Te enviamos un enlace para que elijas una contraseña nueva.">
     <AlertBanner v-if="enviadoA" tipo="exito" titulo="Revisá tu correo">
       Si {{ enviadoA }} está registrado, vas a recibir un enlace en los próximos minutos. Revisá también la carpeta de correo no deseado.
+      Si no te llega, pedile al complejo o al administrador de CanchaYa que te ponga una contraseña temporal.
     </AlertBanner>
     <form v-else class="pila" novalidate @submit.prevent="enviar">
       <BaseInput v-model="correo" etiqueta="Correo electrónico" tipo="email" placeholder="nombre@correo.com" icono="mail" autocomplete="email" requerido :error="error" />

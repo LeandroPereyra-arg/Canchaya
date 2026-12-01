@@ -33,6 +33,18 @@ const errorPago = ref('')
 const r = computed(() => props.reserva)
 const empezo = computed(() => new Date(r.value.inicio) <= new Date())
 const activa = computed(() => ['pendiente', 'confirmada'].includes(r.value.estado))
+// Seña anticipada de las reservas en línea (script 09)
+const sena = computed(() => {
+  const x = r.value
+  if (!x.sena_requerida) return null
+  const monto = moneda(x.sena_requerida)
+  return {
+    pendiente: { clase: 'aviso', icono: 'hourglass', texto: `Seña de ${monto} sin pagar · vence ${formatoFechaCorta(x.sena_vence)} ${formatoHora(x.sena_vence)}` },
+    informada: { clase: 'info', icono: 'info', texto: `El cliente avisó que pagó la seña de ${monto} (operación ${x.sena_comprobante}). Verificala y registrala.` },
+    pagada: { clase: 'ok', icono: 'check-circle', texto: `Seña de ${monto} pagada` },
+    vencida: { clase: 'gris', icono: 'x-circle', texto: `Se canceló sola: la seña de ${monto} no se pagó a tiempo` }
+  }[x.sena_estado] || null
+})
 const etiquetaTurno = computed(() => `${formatoFechaCorta(r.value.inicio)} de ${formatoHora(r.value.inicio)} a ${formatoHora(r.value.fin)}`)
 
 async function ejecutar (clave, accion, mensajeOk) {
@@ -119,6 +131,7 @@ async function anular (pago) {
       <li v-if="!r.cliente" class="muted"><BaseIcon nombre="info" :tamano="16" />Reserva manual, sin cuenta</li>
       <li v-if="r.observaciones"><BaseIcon nombre="edit" :tamano="16" />{{ r.observaciones }}</li>
     </ul>
+    <p v-if="sena" class="sena" :class="sena.clase" role="status"><BaseIcon :nombre="sena.icono" :tamano="16" />{{ sena.texto }}</p>
 
     <h3 class="subtitulo">Pagos</h3>
     <PagosList :reserva="r" :permitir-anular="r.estado !== 'cancelada'" @anular="anular" />
@@ -132,7 +145,7 @@ async function anular (pago) {
         icono="money"
         @click="errorPago = ''; pagoAbierto = true"
       >
-        Registrar pago
+        {{ ['pendiente', 'informada'].includes(r.sena_estado) && r.pagado === 0 ? 'Registrar seña' : 'Registrar pago' }}
       </BaseButton>
       <div v-if="r.estado === 'confirmada'" class="asistencia">
         <BaseButton variante="secundario" tamano="sm" icono="check" :deshabilitado="!empezo" :cargando="ocupado === 'completada'" @click="marcar('completada')">Asistió</BaseButton>
@@ -155,6 +168,12 @@ async function anular (pago) {
 </template>
 
 <style scoped>
+.sena { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; border-radius: 8px; padding: 8px 10px; margin: 0 0 12px; }
+.sena :deep(svg) { flex: none; margin-top: 2px; }
+.sena.aviso { background: #fffaeb; color: #78350f; border: 1px solid #f5c451; }
+.sena.info { background: #eff6ff; color: #1e3a8a; border: 1px solid #93c5fd; }
+.sena.ok { background: #f0fdf4; color: #14532d; border: 1px solid #86efac; }
+.sena.gris { background: #f4f4f5; color: #3f3f46; border: 1px solid #d4d4d8; }
 .cabecera { margin-bottom: 2px; }
 .cerrar { border: 0; background: none; color: var(--texto-2); padding: 4px; border-radius: 6px; }
 .cerrar:hover { background: #eef2ef; }

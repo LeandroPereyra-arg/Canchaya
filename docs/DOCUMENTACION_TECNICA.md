@@ -1,6 +1,6 @@
 # CanchaYa – Documentación técnica
 
-*Versión 0.8.0 · 27/11/2026*
+*Versión 1.1 · 01/12/2026*
 
 ## 1. Descripción general
 
@@ -26,7 +26,7 @@ La aplicación es una *single page application* hecha con **Vue 3**, **Vue Route
 | Vite | 6 | Servidor de desarrollo y compilación de producción |
 | @supabase/supabase-js | 2 | Autenticación, consultas, funciones (`rpc`) y canales de Realtime |
 | PostgreSQL (Supabase) | 17 | Tablas, restricciones, disparadores, vistas, funciones y Row Level Security |
-| Vitest | 3 | 34 pruebas automáticas de servicios, utilidades y composables |
+| Vitest | 5 | 38 pruebas automáticas de servicios, utilidades y composables |
 | Playwright y axe-core | 1.49 / 4.10 | Pruebas en el navegador, de accesibilidad, diseño adaptable y rendimiento |
 
 ## 2. Estructura de carpetas y archivos principales
@@ -40,14 +40,15 @@ canchaya-web/
 ├── .env.scripts.example       Variables del script de cuentas de prueba (se copia como .env.scripts)
 ├── public/                    Archivos que se copian tal cual (favicon)
 ├── docs/                      Esta documentación, el manual de usuario e imágenes
-├── supabase/                  Scripts SQL: 01 esquema · 02 reglas · 03 seguridad · 04 datos · 05 a 08 pruebas
+├── supabase/                  Scripts SQL: 01 esquema · 02 reglas · 03 seguridad · 04 datos · 05 a 08 pruebas ·
+│                              09 seña y contraseñas · 10 sus pruebas · entrega/ (instalación en dos pasos)
 ├── scripts/                   crear-cuentas-prueba.mjs (usa la clave secreta, solo en la computadora del equipo)
 ├── tests/                     Pruebas: *.test.js (Vitest) y e2e/ (Playwright: recorrido, formularios, calidad)
 └── src/
     ├── main.js                Crea la app, registra el router, carga estilos y el manejador global de errores
     ├── App.vue                Componente raíz: elige el layout según la ruta
     ├── assets/                styles/ (tokens.css y main.css), canchas/ (dibujos SVG), iconos.js
-    ├── components/            34 componentes reutilizables en 6 grupos (ver sección 3)
+    ├── components/            35 componentes reutilizables en 6 grupos (ver sección 3)
     ├── composables/           Estado y lógica compartida: sesión, carga, tiempo real, avisos, confirmación
     ├── data/constantes.js     Estados, roles, motivos, deportes y reglas numéricas (iguales a los enum de la base)
     ├── layouts/               PublicLayout (encabezado y pie) y StaffLayout (menú lateral)
@@ -128,10 +129,10 @@ La base tiene 7 tablas en el esquema `public`, más la tabla `auth.users` que ad
 | Tabla | Qué guarda | Relaciones | Restricciones principales |
 | --- | --- | --- | --- |
 | `perfiles` | Datos de cada cuenta: nombre, teléfono, correo, rol, complejo (si es encargado) y si está activa. | 1 a 1 con `auth.users` (se crea sola con un disparador al registrarse). N a 1 con `complejos`. | Correo único; teléfono válido; un encargado debe tener complejo y solo él (RN12). |
-| `complejos` | Complejos deportivos: nombre, dirección, teléfono, correo, activo. | 1 a N con `canchas` y con `perfiles` (encargados). | Nombre único sin distinguir mayúsculas; no se borra, se da de baja (`activo = false`) y solo si no tiene reservas futuras (RN09). |
+| `complejos` | Complejos deportivos: nombre, dirección, teléfono, correo, activo; desde la versión 1.1, la seña que piden (porcentaje y plazo) y los datos para pagarla (alias, titular, link). | 1 a N con `canchas` y con `perfiles` (encargados). | Nombre único sin distinguir mayúsculas; no se borra, se da de baja (`activo = false`) y solo si no tiene reservas futuras (RN09). |
 | `canchas` | Canchas reservables: deporte, piso, precio por hora, techada, descripción, activa. | N a 1 con `complejos`; 1 a N con `horarios_disponibles`, `reservas` y `bloqueos`. | Precio entre $ 1 y $ 1.000.000; nombre único dentro del complejo; baja lógica (RN09). |
 | `horarios_disponibles` | Apertura y cierre de cada cancha por día de la semana (1 = lunes). | N a 1 con `canchas` (se borran con la cancha). | Un horario por cancha y día; cierre posterior a la apertura; horas en punto o y media. |
-| `reservas` | Turnos: cancha, cliente o contacto, inicio, fin, estado, precio total, quién la creó, cancelación y observaciones. | N a 1 con `canchas` y con `perfiles` (cliente y quien la creó); 1 a N con `pagos`. | **Exclusión** con `btree_gist`: dos reservas activas de la misma cancha no pueden superponerse (RN01). Mínimo 1 h, bloques de 30 min (RN02). Titular: cliente o nombre y teléfono (RN11). Nunca se borra (RN07). |
+| `reservas` | Turnos: cancha, cliente o contacto, inicio, fin, estado, precio total, quién la creó, cancelación y observaciones; desde la versión 1.1, la seña requerida, su vencimiento y el aviso del cliente (fecha y número de operación). | N a 1 con `canchas` y con `perfiles` (cliente y quien la creó); 1 a N con `pagos`. | **Exclusión** con `btree_gist`: dos reservas activas de la misma cancha no pueden superponerse (RN01). Mínimo 1 h, bloques de 30 min (RN02). Titular: cliente o nombre y teléfono (RN11). Nunca se borra (RN07). |
 | `pagos` | Señas y pagos: tipo, monto, método, fecha, estado (registrado o anulado), comprobante. | N a 1 con `reservas` y con `perfiles` (quién lo registró). | Monto positivo; la suma no supera el precio (RN06); nunca se borra, se anula (RN07). |
 | `bloqueos` | Franjas no reservables por mantenimiento, torneo u otro motivo. | N a 1 con `canchas` y con `perfiles` (quién lo creó). | Exclusión: no se superponen entre sí; no pueden caer sobre reservas activas (RN10); detalle obligatorio si el motivo es «otro». |
 
@@ -152,13 +153,16 @@ Además, la vista `reservas_detalle` junta cada reserva con su cancha, complejo,
 | RN10 Bloqueos | `validar_bloqueo`: lista las reservas activas que lo impiden. |
 | RN11 Reserva manual | `validar_reserva_nueva`: sin cliente exige contacto y queda Confirmada. |
 | RN12 Cuentas | `crear_perfil_de_usuario`, `proteger_perfil`: cada usuario solo cambia su nombre y teléfono; solo el administrador cambia roles; una cuenta inactiva no opera. |
+| Seña anticipada (09) | `calcular_sena` (al crear una reserva en línea: porcentaje del total redondeado a $ 100, vence al terminar el plazo o al empezar el turno), `proteger_sena`, `informar_sena` (solo el cliente de la reserva, pendiente y en plazo) y `vencer_senas`, que **pg_cron** ejecuta cada minuto para cancelar las vencidas sin pagar ni informar. |
 
 ## 6. Autenticación y permisos de acceso
 
 ### 6.1 Autenticación
 
 - **Supabase Auth** guarda las cuentas y las contraseñas cifradas. La app usa `signUp`, `signInWithPassword`, `resetPasswordForEmail`, `updateUser` y `signOut` (en `usuariosService.js`).
-- Al registrarse, el disparador `al_crear_usuario` crea la fila de `perfiles` con rol **cliente**. Las cuentas del personal las crea el administrador del proyecto y después se les asigna el rol desde la pantalla Usuarios.
+- Al registrarse, el disparador `al_crear_usuario` crea la fila de `perfiles` con rol **cliente**. Las cuentas del personal se crean registrándose y el administrador les asigna el rol desde la pantalla Usuarios.
+- **Confirmación del correo desactivada.** El servidor de correo gratuito de Supabase solo envía a los miembros del proyecto y hasta 2 correos por hora, así que la confirmación se desactivó (*mailer_autoconfirm*): la cuenta queda lista al registrarse.
+- **Contraseñas.** Hay tres caminos: el enlace por correo (`resetPasswordForEmail`, depende del servidor de correo), **Mi perfil › Cambiar contraseña** (`updateUser`, con la sesión iniciada) y **Usuarios › Restablecer contraseña**, donde el administrador pone una contraseña temporal con la función `admin_restablecer_clave` (security definer: comprueba `es_admin()`, no permite la propia y guarda la contraseña cifrada con bcrypt en `auth.users`).
 - La sesión (token JWT) queda guardada en el navegador y se renueva sola. Al abrir la app, `useSesion` la recupera y lee el perfil; si el perfil está desactivado, cierra la sesión con el aviso «Tu cuenta está desactivada».
 
 ### 6.2 Protección de rutas
@@ -194,7 +198,8 @@ Las 72 pruebas de `06_pruebas_seguridad.sql` comprueban estas políticas entrand
 | Calendario | Turnos libres, reservados y bloqueados por día; selección de rango; se actualiza solo para todos los usuarios | RF05, RF19, RNF06 |
 | Reservas | Reserva en 3 pasos con precio calculado por la base; rechazo de superposiciones; cancelación hasta 12 h antes; próximas e historial con filtros | RF06 a RF09 |
 | Agenda | Grilla del día por cancha con indicadores; confirmación, cancelación, asistencia; actualización en tiempo real | RF10, RF11, RF19 |
-| Pagos | Señas y pagos en efectivo o transferencia con saldo; anulación | RF13 |
+| Pagos | Señas y pagos en efectivo, transferencia, Mercado Pago o tarjeta con saldo; anulación | RF13 |
+| Seña anticipada (versión 1.1) | Cada complejo pide un porcentaje por adelantado; el cliente lo paga y avisa con el número de operación; el encargado lo registra y confirma; si vence sin pagar, la reserva se cancela sola | RF23 (adaptado) |
 | Reservas manuales | Para clientes registrados o contactos sin cuenta | RF12 |
 | Bloqueos | Por mantenimiento, torneo u otro; rechazo con lista de reservas afectadas | RF17 |
 | Administración | Complejos, canchas, horarios y precios con baja lógica; usuarios y roles; búsqueda, filtros y orden en todas las tablas | RF14, RF15, RF16, RF18 |
@@ -207,24 +212,26 @@ Las 72 pruebas de `06_pruebas_seguridad.sql` comprueban estas políticas entrand
 - **Cambios de filas** (`postgres_changes`) de `reservas`, `pagos` y `bloqueos`, para el personal y los clientes. Respetan RLS: cada uno recibe solo los cambios de lo que puede ver.
 - **Aviso público por cancha** (Realtime Broadcast, canal `turnos:<id>`), que envía la base con el disparador `avisar_cambio_de_turnos`. Lo usa el calendario, porque los visitantes no pueden leer reservas. El aviso no lleva datos personales: solo dice que esa cancha cambió.
 
-Al recibir un aviso, la pantalla vuelve a pedir los datos sin parpadear (recarga silenciosa). Si el canal se corta, una consulta periódica actúa de respaldo. En la última corrida de pruebas, los cambios aparecieron en otras pantallas en 0,8 a 2,3 segundos (RNF06 pide menos de 5).
+Al recibir un aviso, la pantalla vuelve a pedir los datos sin parpadear (recarga silenciosa). Si el canal se corta, una consulta periódica actúa de respaldo. En la última corrida de pruebas, los cambios aparecieron en otras pantallas en 0,8 a 1,8 segundos (RNF06 pide menos de 5).
 
 ## 8. Instalación, configuración y ejecución
 
 ### 8.1 Requisitos
 
-- Node.js 18.18 o superior (20.6 o superior para el script de cuentas de prueba) y npm.
+- Node.js 22.12 o superior y npm.
 - Una cuenta en [supabase.com](https://supabase.com) (alcanza el plan gratuito).
 - Un navegador actualizado (Chrome, Firefox, Safari o Edge).
 
 ### 8.2 Base de datos
 
 1. En Supabase, crear un proyecto (*New project*), por ejemplo `canchaya`, región *South America (São Paulo)*.
-2. En *SQL Editor*, ejecutar en orden `supabase/01_esquema.sql`, `02_reglas_de_negocio.sql` y `03_seguridad_rls.sql`.
+2. En *SQL Editor*, ejecutar `supabase/entrega/canchaya_1_base.sql` (une 01, 02, 03 y 09) y después `canchaya_2_datos_demo.sql`, reemplazando antes la contraseña de las cuentas de prueba en la línea marcada con ▶. Con eso alcanza: los pasos 3 y 4 son la alternativa por partes.
+   Por partes: ejecutar en orden `01_esquema.sql`, `02_reglas_de_negocio.sql`, `03_seguridad_rls.sql` y `09_senas_y_cuentas.sql`.
 3. Crear las cuentas de prueba: copiar `.env.scripts.example` como `.env.scripts`, completar la URL del proyecto, la **clave secreta** y una contraseña para las cuentas, y ejecutar `npm run crear-cuentas`. (También se pueden crear a mano en *Authentication › Users*.)
 4. Ejecutar `supabase/04_datos_prueba.sql` para cargar complejos, canchas, horarios, reservas, pagos y bloqueos con fechas a partir de hoy.
-5. Comprobar con `06_pruebas_seguridad.sql` («72 de 72»), `07_pruebas_integracion.sql` («36 de 36») y `08_verificacion_integridad.sql` («23 de 23»).
-6. En *Authentication › URL Configuration*, poner como *Site URL* la dirección de la app y agregar `<dirección>/restablecer-clave` en *Redirect URLs*.
+5. Comprobar con `06_pruebas_seguridad.sql` («72 de 72»), `07_pruebas_integracion.sql` («36 de 36»), `10_pruebas_senas.sql` («29 de 29») y, al final, `08_verificacion_integridad.sql` («25 de 25»).
+6. En *Authentication › Sign In / Providers › Email*, desactivar *Confirm email* si no hay un servidor de correo propio (ver 8.6).
+7. En *Authentication › URL Configuration*, poner como *Site URL* la dirección de la app y agregar `<dirección>/restablecer-clave` en *Redirect URLs*.
 
 ### 8.3 Aplicación
 
@@ -241,9 +248,9 @@ npm run dev                     # abre la app en http://localhost:5173
 
 | Comando | Qué hace |
 | --- | --- |
-| `npm test` | 34 pruebas de servicios, utilidades y composables con un cliente de Supabase falso (no necesita conexión). |
-| `npm run e2e` | 17 casos de punta a punta en Chromium contra la base real (necesita la app corriendo y `CLAVE_CUENTAS_PRUEBA`). |
-| `npm run formularios` | 15 casos de formularios con datos inválidos. |
+| `npm test` | 38 pruebas de servicios, utilidades y composables con un cliente de Supabase falso (no necesita conexión). |
+| `npm run e2e` | 19 casos de punta a punta en Chromium contra la base real (necesita la app corriendo y `CLAVE_CUENTAS_PRUEBA`). |
+| `npm run formularios` | 17 casos de formularios con datos inválidos. |
 | `npm run calidad` | Accesibilidad (axe-core) en 15 pantallas, diseño adaptable en 5 anchos, rendimiento, manejo de errores sin conexión y uso con teclado. |
 | `npm run build` | Genera la versión de producción en `dist/`. |
 | `npm run preview` | Sirve `dist/` para revisarla antes de publicar. |
@@ -262,4 +269,5 @@ Para las pruebas en el navegador hace falta Playwright con Chromium: `npx playwr
 | «Correo o contraseña incorrectos» con una cuenta de prueba | La cuenta no se creó en Auth o la contraseña es otra. Volver a ejecutar el script de cuentas. |
 | El catálogo aparece vacío | Faltó ejecutar `04_datos_prueba.sql`, o se ejecutó antes de crear las cuentas. |
 | El enlace para restablecer la contraseña abre otra dirección | Falta la dirección en *Redirect URLs* de Supabase Auth. |
+| No llega el correo de recuperación | El servidor de correo gratuito de Supabase solo envía a los miembros del proyecto (y 2 por hora). Usar **Restablecer contraseña** desde Usuarios, o configurar un servidor de correo propio en *Authentication › SMTP*. |
 | `06_pruebas_seguridad.sql` falla en pruebas de fechas | Los datos de prueba se cargaron hace más de un día: volver a ejecutar `04_datos_prueba.sql`. |

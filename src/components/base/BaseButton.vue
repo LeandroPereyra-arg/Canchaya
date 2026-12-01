@@ -9,6 +9,7 @@ const props = defineProps({
   tamano: { type: String, default: 'md', validator: (v) => ['md', 'sm'].includes(v) },
   tipo: { type: String, default: 'button' },
   to: { type: [String, Object], default: null },
+  href: { type: String, default: '' }, // enlace externo: se abre en otra pestaña
   icono: { type: String, default: '' },
   iconoDerecha: { type: String, default: '' },
   cargando: { type: Boolean, default: false },
@@ -24,7 +25,12 @@ const clases = computed(() => [
 </script>
 
 <template>
-  <RouterLink v-if="to && !deshabilitado" :to="to" :class="clases">
+  <a v-if="href && !deshabilitado" :href="href" target="_blank" rel="noopener noreferrer" :class="clases">
+    <BaseIcon v-if="icono" :nombre="icono" :tamano="tamano === 'sm' ? 16 : 18" />
+    <span><slot /></span>
+    <BaseIcon v-if="iconoDerecha" :nombre="iconoDerecha" :tamano="tamano === 'sm' ? 16 : 18" />
+  </a>
+  <RouterLink v-else-if="to && !deshabilitado" :to="to" :class="clases">
     <BaseIcon v-if="icono" :nombre="icono" :tamano="tamano === 'sm' ? 16 : 18" />
     <span><slot /></span>
     <BaseIcon v-if="iconoDerecha" :nombre="iconoDerecha" :tamano="tamano === 'sm' ? 16 : 18" />

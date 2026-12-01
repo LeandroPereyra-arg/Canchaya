@@ -11,7 +11,7 @@ import DataTable from '@/components/panel/DataTable.vue'
 import AlertBanner from '@/components/feedback/AlertBanner.vue'
 import EmptyState from '@/components/feedback/EmptyState.vue'
 import ErrorCarga from '@/components/feedback/ErrorCarga.vue'
-import { listarUsuarios, actualizarUsuario } from '@/services/usuariosService'
+import { listarUsuarios, actualizarUsuario, restablecerClaveDeUsuario, claveTemporal } from '@/services/usuariosService'
 import { listarComplejos } from '@/services/canchasService'
 import { useSesion } from '@/composables/useSesion'
 import { useToast } from '@/composables/useToast'
@@ -67,7 +67,40 @@ function editar (u) {
   original = { ...form }
   errores.value = {}
   errorServidor.value = ''
+  claveNueva.value = ''
   abierto.value = true
+}
+
+// Restablecer la contraseña cuando el correo de recuperación no llega (script 09)
+const restableciendo = ref(false)
+const claveNueva = ref('') // se muestra una sola vez, para pasársela a la persona
+async function restablecerClave () {
+  const ok = await confirmar({
+    titulo: '¿Restablecer la contraseña?',
+    mensaje: `Se le va a poner a ${form.nombre} una contraseña temporal que vas a ver a continuación. Su contraseña actual deja de funcionar. Pasásela por un medio privado y pedile que la cambie en Mi perfil.`,
+    textoConfirmar: 'Sí, restablecer',
+    textoCancelar: 'Volver'
+  })
+  if (!ok) return
+  restableciendo.value = true
+  errorServidor.value = ''
+  try {
+    const clave = claveTemporal()
+    await restablecerClaveDeUsuario(form.id, clave)
+    claveNueva.value = clave
+  } catch (e) {
+    errorServidor.value = e.message
+  } finally {
+    restableciendo.value = false
+  }
+}
+async function copiarClave () {
+  try {
+    await navigator.clipboard.writeText(claveNueva.value)
+    toast.exito('Contraseña copiada')
+  } catch {
+    toast.info('Copiala a mano', claveNueva.value)
+  }
 }
 
 async function guardar () {
@@ -158,6 +191,17 @@ async function guardar () {
           ayuda="El encargado solo verá la agenda y las reservas de este complejo."
         />
         <BaseCheckbox v-model="form.activo" etiqueta="Cuenta activa" ayuda="Una cuenta desactivada no puede iniciar sesión, pero conserva su historial." />
+        <div class="clave">
+          <div>
+            <p class="clave-titulo">Contraseña</p>
+            <p class="muted pequeno">Si la persona no puede recuperarla por correo, ponele una temporal.</p>
+          </div>
+          <BaseButton variante="secundario" tamano="sm" icono="lock" :cargando="restableciendo" texto-cargando="Restableciendo…" @click="restablecerClave">Restablecer contraseña</BaseButton>
+        </div>
+        <AlertBanner v-if="claveNueva" tipo="exito" titulo="Contraseña temporal">
+          <span class="clave-nueva"><b>{{ claveNueva }}</b> <button type="button" class="copiar" @click="copiarClave">Copiar</button></span>
+          Pasásela a {{ form.nombre }} y pedile que la cambie en Mi perfil. No se vuelve a mostrar.
+        </AlertBanner>
         <div class="acciones">
           <BaseButton variante="secundario" @click="abierto = false">Cancelar</BaseButton>
           <BaseButton tipo="submit" :cargando="guardando" texto-cargando="Guardando…">Guardar</BaseButton>
@@ -172,6 +216,11 @@ async function guardar () {
 .persona { display: inline-flex; align-items: center; gap: 10px; text-align: left; }
 .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--pizarra); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
 .bloque { display: block; }
+.clave { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--borde); padding-top: 12px; }
+.clave p { margin: 0; }
+.clave-titulo { font-weight: 600; }
+.clave-nueva { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; margin-right: 6px; }
+.copiar { border: 1px solid var(--borde-fuerte); background: #fff; border-radius: 6px; font-size: 12.5px; font-weight: 600; padding: 2px 9px; color: var(--verde); }
 .estado { font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
 .si { background: var(--conf-bg); color: var(--conf-tx); }
 .no { background: var(--bloq-bg); color: var(--bloq-tx); }

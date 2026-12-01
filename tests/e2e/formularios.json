@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-27T12:52:32.861Z",
+ "fecha": "2026-12-01T11:13:12.742Z",
  "resultados": [
   {
    "formulario": "Iniciar sesión",
@@ -59,10 +59,10 @@
   },
   {
    "formulario": "Bloquear horario",
-   "descripcion": "Sin completar",
-   "datos": "Todo vacío",
-   "esperado": "Cancha: «Elegí la cancha…» · Desde: «hora de inicio…» · Hasta: «hora de fin…»",
-   "obtenido": "Cancha: «Elegí la cancha.» · Desde: «Elegí la hora de inicio.» · Hasta: «Elegí la hora de fin.»",
+   "descripcion": "Sin horario",
+   "datos": "Desde y hasta vacíos (la cancha viene elegida)",
+   "esperado": "Desde: «hora de inicio…» · Hasta: «hora de fin…»",
+   "obtenido": "Desde: «Elegí la hora de inicio.» · Hasta: «Elegí la hora de fin.»",
    "estado": "Aprobada"
   },
   {
@@ -70,7 +70,7 @@
    "descripcion": "Fin antes del inicio y motivo «Otro» sin detalle",
    "datos": "Desde 20:00, hasta 18:00, motivo Otro",
    "esperado": "Hasta: «posterior al inicio…» · Detalle: «motivo…»",
-   "obtenido": "Cancha: «Elegí la cancha.» · Hasta: «Tiene que ser posterior al inicio.» · Detalle: «Contá brevemente el motivo.»",
+   "obtenido": "Hasta: «Tiene que ser posterior al inicio.» · Detalle: «Contá brevemente el motivo.»",
    "estado": "Aprobada"
   },
   {
@@ -111,6 +111,22 @@
    "datos": "Teléfono «abc», correo «club@»",
    "esperado": "Nombre: «Ingresá el nombre…» · Dirección: «Ingresá la dirección…» · Teléfono: «teléfono válido…» · Correo: «formato…»",
    "obtenido": "Nombre: «Ingresá el nombre.» · Dirección: «Ingresá la dirección.» · Teléfono: «Ingresá un teléfono válido, solo números (entre 8 y 15 dígitos).» · Correo (opcional): «El correo no tiene un formato válido.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Complejo (alta)",
+   "descripcion": "Pide seña sin datos para pagarla",
+   "datos": "Seña 30 %, sin alias ni link de pago",
+   "esperado": "Alias o CBU/CVU: «cargá el alias…»",
+   "obtenido": "Nombre: «Ingresá el nombre.» · Dirección: «Ingresá la dirección.» · Teléfono: «Ingresá un teléfono válido, solo números (entre 8 y 15 dígitos).» · Correo (opcional): «El correo no tiene un formato válido.» · Alias o CBU/CVU: «Para pedir seña, cargá el alias o CBU, o un link de pago.»",
+   "estado": "Aprobada"
+  },
+  {
+   "formulario": "Complejo (alta)",
+   "descripcion": "Link de pago que no es una dirección https",
+   "datos": "Link «mercadopago.com»",
+   "esperado": "Link de pago: «https://…»",
+   "obtenido": "Nombre: «Ingresá el nombre.» · Dirección: «Ingresá la dirección.» · Teléfono: «Ingresá un teléfono válido, solo números (entre 8 y 15 dígitos).» · Correo (opcional): «El correo no tiene un formato válido.» · Link de pago de Mercado Pago (opcional): «El link tiene que empezar con https://»",
    "estado": "Aprobada"
   },
   {

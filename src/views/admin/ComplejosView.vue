@@ -16,6 +16,7 @@ import { useConfirmacion } from '@/composables/useConfirmacion'
 import { useCarga } from '@/composables/useCarga'
 import { normalizar } from '@/utils/formato'
 import { requerido, telefono, email, minLongitud, maxLongitud, validar } from '@/utils/validaciones'
+import { SENA_PORCENTAJES, SENA_PLAZOS } from '@/data/constantes'
 
 const toast = useToast()
 const { confirmar } = useConfirmacion()
@@ -37,6 +38,7 @@ const columnas = [
   { clave: 'direccion', titulo: 'Dirección', ordenable: true },
   { clave: 'telefono', titulo: 'Teléfono' },
   { clave: 'canchas', titulo: 'Canchas', alinear: 'derecha', ordenable: true },
+  { clave: 'sena_porcentaje', titulo: 'Seña', alinear: 'derecha', ordenable: true },
   { clave: 'activo', titulo: 'Estado', ordenable: true },
   { clave: 'acciones', titulo: '', alinear: 'derecha' }
 ]
@@ -55,16 +57,26 @@ const abierto = ref(false)
 const guardando = ref(false)
 const errores = ref({})
 const errorServidor = ref('')
-const form = reactive({ id: null, nombre: '', direccion: '', telefono: '', correo: '', activo: true })
+const vacio = () => ({ id: null, nombre: '', direccion: '', telefono: '', correo: '', activo: true, sena_porcentaje: '0', sena_plazo_min: '120', pago_alias: '', pago_titular: '', pago_link: '' })
+const form = reactive(vacio())
+// Seña anticipada (script 09)
+const opcionesPorcentaje = SENA_PORCENTAJES.map((n) => ({ valor: String(n), texto: n ? `${n} % del turno` : 'No pedir seña' }))
+const opcionesPlazo = SENA_PLAZOS.map((p) => ({ valor: String(p.valor), texto: p.texto }))
+const pideSena = computed(() => Number(form.sena_porcentaje) > 0)
 const reglas = {
   nombre: [requerido('Ingresá el nombre.'), minLongitud(3), maxLongitud(80)],
   direccion: [requerido('Ingresá la dirección.'), minLongitud(5, 'Escribí calle, número y localidad.'), maxLongitud(120)],
   telefono: [requerido('Ingresá el teléfono.'), telefono()],
-  correo: [email()]
+  correo: [email()],
+  pago_alias: [maxLongitud(60), (v, d) => (Number(d.sena_porcentaje) > 0 && !String(v || '').trim() && !String(d.pago_link || '').trim() ? 'Para pedir seña, cargá el alias o CBU, o un link de pago.' : '')],
+  pago_titular: [maxLongitud(80)],
+  pago_link: [maxLongitud(300), (v) => (v && !/^https:\/\/\S+$/.test(v.trim()) ? 'El link tiene que empezar con https://' : '')]
 }
 
 function abrir (c = null) {
-  Object.assign(form, c ? { ...c, correo: c.correo || '' } : { id: null, nombre: '', direccion: '', telefono: '', correo: '', activo: true })
+  Object.assign(form, c
+    ? { ...c, correo: c.correo || '', sena_porcentaje: String(c.sena_porcentaje ?? 0), sena_plazo_min: String(c.sena_plazo_min ?? 120), pago_alias: c.pago_alias || '', pago_titular: c.pago_titular || '', pago_link: c.pago_link || '' }
+    : vacio())
   errores.value = {}
   errorServidor.value = ''
   abierto.value = true
@@ -116,6 +128,7 @@ async function guardar () {
 
     <DataTable :columnas="columnas" :filas="filtrados" :cargando="cargando" descripcion="Complejos" :orden-inicial="{ clave: 'nombre', direccion: 'asc' }">
       <template #celda-nombre="{ fila }"><strong>{{ fila.nombre }}</strong><span v-if="fila.correo" class="muted pequeno bloque">{{ fila.correo }}</span></template>
+      <template #celda-sena_porcentaje="{ valor }">{{ valor ? `${valor} %` : 'No' }}</template>
       <template #celda-activo="{ valor }">
         <span class="estado" :class="valor ? 'activo' : 'inactivo'">{{ valor ? 'Activo' : 'Dado de baja' }}</span>
       </template>
@@ -137,6 +150,21 @@ async function guardar () {
           <BaseInput v-model="form.telefono" etiqueta="Teléfono" tipo="tel" requerido :error="errores.telefono" />
           <BaseInput v-model="form.correo" etiqueta="Correo (opcional)" tipo="email" :error="errores.correo" />
         </div>
+        <fieldset class="grupo-sena">
+          <legend>Seña para reservas en línea</legend>
+          <p class="muted pequeno">Para evitar turnos reservados a los que nadie va: el cliente paga una parte antes y, si no lo hace a tiempo, la reserva se cancela sola.</p>
+          <div class="grilla-2">
+            <BaseSelect v-model="form.sena_porcentaje" etiqueta="Seña" :opciones="opcionesPorcentaje" :error="errores.sena_porcentaje" />
+            <BaseSelect v-if="pideSena" v-model="form.sena_plazo_min" etiqueta="Plazo para pagarla" :opciones="opcionesPlazo" />
+          </div>
+          <template v-if="pideSena">
+            <div class="grilla-2">
+              <BaseInput v-model="form.pago_alias" etiqueta="Alias o CBU/CVU" placeholder="Por ejemplo, mi.complejo.mp" :error="errores.pago_alias" />
+              <BaseInput v-model="form.pago_titular" etiqueta="Titular de la cuenta" :error="errores.pago_titular" />
+            </div>
+            <BaseInput v-model="form.pago_link" etiqueta="Link de pago de Mercado Pago (opcional)" tipo="url" placeholder="https://link.mercadopago.com.ar/…" :error="errores.pago_link" />
+          </template>
+        </fieldset>
         <BaseCheckbox v-if="form.id" v-model="form.activo" etiqueta="Complejo activo (visible en el catálogo)" />
         <div class="acciones">
           <BaseButton variante="secundario" @click="abierto = false">Cancelar</BaseButton>
@@ -155,4 +183,7 @@ async function guardar () {
 .activo { background: var(--conf-bg); color: var(--conf-tx); }
 .inactivo { background: var(--bloq-bg); color: var(--bloq-tx); }
 .acciones { display: flex; justify-content: flex-end; gap: 10px; }
+.grupo-sena { border: 1px solid var(--borde); border-radius: 10px; padding: 10px 14px 14px; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.grupo-sena legend { font-weight: 700; padding: 0 6px; color: var(--pizarra); }
+.grupo-sena p { margin: 0; }
 </style>

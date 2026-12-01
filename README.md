@@ -1,9 +1,15 @@
-# CanchaYa · Vue + Supabase (versión 1.0.0)
+# CanchaYa · Vue + Supabase (versión 1.1)
 
 Sistema web de reservas de canchas deportivas, hecho con **Vue 3**, **Vite** y **Vue Router**, conectado a **Supabase** (PostgreSQL, Auth y Row Level Security). Los datos de prueba de la Etapa 5 se reemplazaron por consultas reales a la base, y desde la Etapa 7 la agenda, el calendario y las reservas se actualizan solos cuando otro usuario hace un cambio (Supabase Realtime). En la Etapa 8 se probó todo el sistema, se corrigieron los errores encontrados y se escribió la documentación:
 
 - [Documentación técnica](docs/DOCUMENTACION_TECNICA.md): arquitectura, carpetas, vistas y componentes, base de datos, permisos e instalación.
 - [Manual de usuario](docs/MANUAL_DE_USUARIO.md): cómo usar CanchaYa como visitante, cliente, encargado y administrador.
+
+## Novedades de la versión 1.1
+
+- **Seña anticipada** para evitar que la gente no vaya al turno: cada complejo elige qué porcentaje se paga por adelantado, el plazo y el alias o link de Mercado Pago. El cliente ve cuánto y hasta cuándo pagar y avisa con el número de operación; el encargado la registra y confirma. Si no se paga a tiempo, la reserva se cancela sola (pg_cron).
+- **Métodos de pago**: efectivo, transferencia, Mercado Pago y tarjeta, también en los reportes.
+- **Contraseñas**: cambio desde Mi perfil y contraseña temporal que pone el administrador cuando el correo de recuperación no llega. El registro ya no pide confirmar el correo.
 
 ## Requisitos
 
@@ -12,14 +18,14 @@ Sistema web de reservas de canchas deportivas, hecho con **Vue 3**, **Vite** y *
 
 ## Puesta en marcha
 
-1. **Base de datos.** En un proyecto nuevo de Supabase, abrí *SQL Editor* y ejecutá `supabase/entrega/canchaya_1_base.sql` (estructura, reglas y seguridad) y después `supabase/entrega/canchaya_2_datos_demo.sql` (cuentas y datos ficticios; antes reemplazá en la línea marcada con ▶ la contraseña que van a usar las cuentas). Los pasos por separado y las pruebas `06`, `07` y `08` están en [`supabase/README.md`](supabase/README.md).
+1. **Base de datos.** En un proyecto nuevo de Supabase, abrí *SQL Editor* y ejecutá `supabase/entrega/canchaya_1_base.sql` (estructura, reglas y seguridad) y después `supabase/entrega/canchaya_2_datos_demo.sql` (cuentas y datos ficticios; antes reemplazá en la línea marcada con ▶ la contraseña que van a usar las cuentas). Los pasos por separado y las pruebas `06`, `07`, `10` y `08` están en [`supabase/README.md`](supabase/README.md).
 2. **Variables de entorno.** Copiá `.env.example` como `.env.local` y completá `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` (Supabase › *Project Settings* › *API Keys*). Es la clave **pública**; la secreta no va nunca en la app. `.env.local` no se sube al repositorio.
 3. **Aplicación.**
 
 ```bash
 npm install      # instala Vue, Vue Router, Supabase, Vite y Vitest
 npm run dev      # abre la app en http://localhost:5173
-npm test         # 34 pruebas de servicios, utilidades y composables (con un cliente de Supabase falso)
+npm test         # 38 pruebas de servicios, utilidades y composables (con un cliente de Supabase falso)
 npm run build    # versión de producción en dist/
 ```
 
@@ -27,8 +33,8 @@ Pruebas en el navegador (con la app corriendo y la base cargada con `04_datos_pr
 
 ```bash
 npx playwright install chromium                                       # una sola vez
-CLAVE_CUENTAS_PRUEBA=<contraseña de las cuentas> npm run e2e          # 17 casos de prueba → tests/e2e/resultados.json
-CLAVE_CUENTAS_PRUEBA=<contraseña de las cuentas> npm run formularios  # 15 casos con datos inválidos → tests/e2e/formularios.json
+CLAVE_CUENTAS_PRUEBA=<contraseña de las cuentas> npm run e2e          # 19 casos de prueba → tests/e2e/resultados.json
+CLAVE_CUENTAS_PRUEBA=<contraseña de las cuentas> npm run formularios  # 17 casos con datos inválidos → tests/e2e/formularios.json
 CLAVE_CUENTAS_PRUEBA=<contraseña de las cuentas> npm run calidad      # accesibilidad, adaptable, rendimiento, errores y teclado → tests/e2e/calidad.json
 ```
 
@@ -108,8 +114,8 @@ canchaya-web/
 Están implementados los 21 requerimientos de la primera versión (RF01 a RF21). Quedan para versiones futuras los opcionales de la Etapa 2:
 
 - RF22 Recordatorios y avisos por correo o WhatsApp.
-- RF23 Pago de la seña en línea.
+- RF23 Pago de la seña en línea: en la versión 1.1 la seña se paga por transferencia o link de Mercado Pago y el complejo la verifica; falta el cobro automático con una pasarela de pagos.
 - RF24 Turnos fijos semanales.
 - RF25 Lista de espera.
 
-Limitaciones conocidas (detalle en el informe de la Etapa 8): falta publicar la app en Netlify o Vercel (RNF09); las cuentas del personal se crean registrándose y el administrador les asigna el rol; los correos de recuperación salen del remitente de Supabase; las pruebas automáticas usan Chromium.
+Limitaciones conocidas: las cuentas del personal se crean registrándose y el administrador les asigna el rol; los correos de recuperación salen del servidor gratuito de Supabase, que solo envía a los miembros del proyecto (para enviarlos a cualquiera hace falta configurar un SMTP propio); las pruebas automáticas usan Chromium.

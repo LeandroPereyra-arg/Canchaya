@@ -20,7 +20,11 @@ const props = defineProps({
 })
 const emit = defineEmits(['cerrar', 'enviar'])
 
-const inicial = () => ({ tipo: props.reserva?.pagado ? 'pago' : 'sena', monto: '', metodo: 'efectivo', fecha: claveDia(new Date()), comprobante: '' })
+// Si el cliente avisó que pagó la seña, el formulario ya viene con esos datos
+const senaInformada = computed(() => ['pendiente', 'informada'].includes(props.reserva?.sena_estado) && props.reserva?.pagado === 0)
+const inicial = () => senaInformada.value
+  ? { tipo: 'sena', monto: String(Math.min(props.reserva.sena_requerida, props.reserva.saldo)), metodo: 'transferencia', fecha: claveDia(new Date()), comprobante: props.reserva.sena_comprobante || '' }
+  : { tipo: props.reserva?.pagado ? 'pago' : 'sena', monto: '', metodo: 'efectivo', fecha: claveDia(new Date()), comprobante: '' }
 const datos = reactive(inicial())
 const errores = ref({})
 
@@ -41,7 +45,7 @@ const reglas = {
   ],
   metodo: [requerido('Elegí el método de pago.')],
   fecha: [requerido('Ingresá la fecha.')],
-  comprobante: [maxLongitud(40)]
+  comprobante: [maxLongitud(80)]
 }
 
 function enviar () {
@@ -66,6 +70,9 @@ function completarSaldo () {
         {{ reserva.titular }} · {{ reserva.cancha?.nombre }} · Saldo pendiente <b>{{ moneda(saldo) }}</b>
       </p>
       <AlertBanner v-if="errorServidor" tipo="error" :titulo="errorServidor" />
+      <AlertBanner v-if="reserva.sena_estado === 'informada'" tipo="info" titulo="El cliente avisó que pagó la seña">
+        Operación {{ reserva.sena_comprobante }}. Verificá que el dinero haya llegado a la cuenta del complejo antes de registrarla.
+      </AlertBanner>
       <div class="grilla-2">
         <BaseSelect v-model="datos.tipo" etiqueta="Tipo" :opciones="opcionesTipo" requerido :error="errores.tipo" />
         <div>
@@ -76,9 +83,9 @@ function completarSaldo () {
         <BaseInput v-model="datos.fecha" etiqueta="Fecha" tipo="date" requerido :error="errores.fecha" />
       </div>
       <BaseInput
-        v-if="datos.metodo === 'transferencia'"
+        v-if="datos.metodo !== 'efectivo'"
         v-model="datos.comprobante"
-        etiqueta="N.º de comprobante (opcional)"
+        etiqueta="N.º de operación o comprobante (opcional)"
         placeholder="Por ejemplo, MP-58213"
         :error="errores.comprobante"
       />

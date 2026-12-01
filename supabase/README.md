@@ -11,7 +11,9 @@ Scripts SQL para reproducir la base de datos desde cero. Se ejecutan en orden en
 | `05_consultas_prueba.sql` | Consultas de selección, inserción, actualización y eliminación con JOIN | Para comprobar la base |
 | `06_pruebas_seguridad.sql` | 72 pruebas automáticas de reglas y permisos, como cada tipo de usuario | Después de cada cambio |
 | `07_pruebas_integracion.sql` | 3 procesos completos en 36 pasos (reserva, bloqueo, gestión), con el usuario de cada paso | Después de cada cambio |
-| `08_verificacion_integridad.sql` | 23 controles de integridad sobre los datos guardados: relaciones, duplicados, superposiciones, saldos, RLS y permisos | Después de cada corrida de pruebas o antes de entregar |
+| `08_verificacion_integridad.sql` | 25 controles de integridad sobre los datos guardados: relaciones, duplicados, superposiciones, saldos, señas, RLS y permisos | Después de cada corrida de pruebas o antes de entregar |
+| `09_senas_y_cuentas.sql` | Versión 1.1: seña anticipada (configuración por complejo, cálculo, aviso del cliente y vencimiento con **pg_cron** cada minuto), métodos Mercado Pago y tarjeta, y `admin_restablecer_clave` | Una vez, después de `03` |
+| `10_pruebas_senas.sql` | 29 pruebas de la seña, los métodos de pago y el restablecimiento de contraseñas | Después de cada cambio |
 
 
 ## Instalación rápida (entrega)
@@ -20,10 +22,10 @@ En `entrega/` están los mismos scripts listos para un proyecto vacío, en dos e
 
 | Archivo | Qué hace |
 | --- | --- |
-| `entrega/canchaya_1_base.sql` | Une `01`, `02` y `03`: tablas, relaciones, restricciones, reglas de negocio, funciones, Row Level Security y Realtime. |
+| `entrega/canchaya_1_base.sql` | Une `01`, `02`, `03` y `09`: tablas, relaciones, restricciones, reglas de negocio, funciones, Row Level Security, Realtime y la seña anticipada. |
 | `entrega/canchaya_2_datos_demo.sql` | Crea las 9 cuentas de prueba en Supabase Auth (con la contraseña que se escribe en la línea marcada con ▶; si no se cambia, el script se detiene) y carga los datos de `04`. |
 
-Se verificó en el proyecto real: con la base vacía, las dos ejecuciones dejan 9 cuentas, 3 complejos, 10 canchas, 66 horarios, 23 reservas, 15 pagos y 4 bloqueos, y las cuentas pueden iniciar sesión.
+Se verificó en el proyecto real (versión 1.1, 01/12/2026): con la base vacía, las dos ejecuciones dejan 9 cuentas, 3 complejos, 10 canchas, 66 horarios, 23 reservas, 15 pagos y 4 bloqueos, y las cuentas pueden iniciar sesión.
 
 ## Puesta en marcha
 

@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-01T09:30:03.219Z",
+  "fecha": "2026-12-01T11:07:33.913Z",
   "dia_prueba": "2026-12-07",
   "resultados": [
     {
@@ -33,7 +33,7 @@
       "esperado": "«Correo o contraseña incorrectos»; «Tu cuenta está desactivada»; Diego entra a la Agenda del día.",
       "obtenido": "Mensajes correctos en los dos casos; Diego ve la Agenda del día.",
       "estado": "Aprobada",
-      "segundos": 5.1
+      "segundos": 4.6
     },
     {
       "codigo": "CP04",
@@ -41,10 +41,10 @@
       "modulo": "Reservas",
       "previas": "Martina con sesión; la Cancha 1 de El Potrero libre el 2026-12-07 de 15 a 16.",
       "pasos": "Abrir la cancha; elegir el día; tocar el turno de las 15:00 (marca 1 h); Continuar; Confirmar reserva; ir a Mis reservas.",
-      "esperado": "Aviso «Reserva creada»; en Mis reservas aparece Pendiente, de 15:00 a 16:00, total $ 20.000.",
-      "obtenido": "Reserva creada y listada como Pendiente, $ 20.000. Turnos cargados en 2.0 s.",
+      "esperado": "Aviso «Reserva creada»; en Mis reservas aparece Pendiente, de 15:00 a 16:00, total $ 20.000, con la seña de $ 6.000 (30 %) por pagar.",
+      "obtenido": "Reserva creada y listada como Pendiente, $ 20.000, con la seña de $ 6.000 por pagar. Turnos cargados en 2.0 s.",
       "estado": "Aprobada",
-      "segundos": 7.4
+      "segundos": 6.9
     },
     {
       "codigo": "CP05",
@@ -55,7 +55,7 @@
       "esperado": "«El horario elegido ya está ocupado» con el botón Elegir otro horario; no se crea la reserva.",
       "obtenido": "La base rechazó la segunda reserva y la pantalla ofrece elegir otro horario.",
       "estado": "Aprobada",
-      "segundos": 3.4
+      "segundos": 3.5
     },
     {
       "codigo": "CP06",
@@ -64,9 +64,9 @@
       "previas": "Diego con la agenda del día de prueba abierta en una pestaña.",
       "pasos": "En otra sesión, Ana reserva de 17 a 18 la misma cancha; sin recargar, mirar la agenda de Diego.",
       "esperado": "La reserva de Ana aparece en la agenda en menos de 5 segundos.",
-      "obtenido": "La reserva apareció sola en 2.3 s, sin recargar.",
+      "obtenido": "La reserva apareció sola en 1.8 s, sin recargar.",
       "estado": "Aprobada",
-      "segundos": 10.2
+      "segundos": 10.8
     },
     {
       "codigo": "CP07",
@@ -75,9 +75,9 @@
       "previas": "Reserva Pendiente de Martina (CP04). Martina con Mis reservas abierto en otra sesión.",
       "pasos": "Diego elige la reserva en la agenda, la confirma (acepta la confirmación) y registra una seña de $ 5.000 en efectivo.",
       "esperado": "Estado Confirmada y saldo $ 15.000 en la agenda; en Mis reservas de Martina se actualiza solo a Confirmada, pagado $ 5.000.",
-      "obtenido": "Confirmada y seña registrada (saldo $ 15.000). Mis reservas de Martina se actualizó sola en 0.2 s.",
+      "obtenido": "Confirmada y seña registrada (saldo $ 15.000). Mis reservas de Martina se actualizó sola en 0.8 s.",
       "estado": "Aprobada",
-      "segundos": 10.7
+      "segundos": 10.5
     },
     {
       "codigo": "CP08",
@@ -88,7 +88,7 @@
       "esperado": "No se guarda; mensaje «El monto no puede superar el saldo ($15.000)» debajo del campo.",
       "obtenido": "Rechazado antes de enviar: «El monto no puede superar el saldo ($15.000).».",
       "estado": "Aprobada",
-      "segundos": 4.4
+      "segundos": 4.5
     },
     {
       "codigo": "CP09",
@@ -99,7 +99,7 @@
       "esperado": "El primero se rechaza y lista las 2 reservas afectadas; el segundo se guarda y el visitante ve «Bloqueado» sin el motivo; al quitarlo, el turno vuelve a estar libre en el calendario del visitante en menos de 5 s (RNF06).",
       "obtenido": "Rechazado con 2 reservas listadas; el bloqueo libre se guardó, el visitante lo vio sin motivo y al quitarlo el turno volvió a Libre sin recargar en 0.8 s.",
       "estado": "Aprobada",
-      "segundos": 9
+      "segundos": 8.9
     },
     {
       "codigo": "CP10",
@@ -110,7 +110,7 @@
       "esperado": "Aviso «Reserva cancelada»; la reserva pasa al historial como Cancelada; el turno de las 15:00 vuelve a estar libre.",
       "obtenido": "Cancelada con confirmación previa; figura en el historial y el turno quedó libre.",
       "estado": "Aprobada",
-      "segundos": 7
+      "segundos": 7.4
     },
     {
       "codigo": "CP11",
@@ -121,7 +121,7 @@
       "esperado": "Aviso «Cancha creada»; aparece en el catálogo; el precio cambia; al desactivarla pide confirmación y deja de verse en el catálogo.",
       "obtenido": "Creada, visible en el catálogo, precio actualizado y desactivada con confirmación (ya no se ve).",
       "estado": "Aprobada",
-      "segundos": 20
+      "segundos": 20.7
     },
     {
       "codigo": "CP12",
@@ -132,7 +132,7 @@
       "esperado": "Aparece solo Ana Ruiz; la confirmación describe el cambio; al volver no se guarda nada.",
       "obtenido": "Búsqueda con 1 resultado; la confirmación describe el cambio de rol; al volver, Ana sigue como Cliente.",
       "estado": "Aprobada",
-      "segundos": 6.2
+      "segundos": 6.1
     },
     {
       "codigo": "CP13",
@@ -143,7 +143,7 @@
       "esperado": "El visitante va a Iniciar sesión; Martina ve «Acceso denegado» en las dos.",
       "obtenido": "Visitante redirigido a Iniciar sesión; cliente redirigido a Acceso denegado.",
       "estado": "Aprobada",
-      "segundos": 2.4
+      "segundos": 2.2
     },
     {
       "codigo": "CP14",
@@ -154,7 +154,7 @@
       "esperado": "Solo vuelven sus reservas, su perfil y sus pagos; la modificación ajena no afecta filas.",
       "obtenido": "1 perfil (el suyo), 7 reservas propias, 5 pagos propios; la reserva de Juan no se modificó (0 filas).",
       "estado": "Aprobada",
-      "segundos": 4.6
+      "segundos": 3.8
     },
     {
       "codigo": "CP15",
@@ -165,7 +165,7 @@
       "esperado": "Sin desplazamiento horizontal; menú inferior visible para el personal; botón de continuar fijo abajo en la cancha.",
       "obtenido": "5 pantallas sin desplazamiento horizontal; menú inferior visible en la agenda.",
       "estado": "Aprobada",
-      "segundos": 16.5
+      "segundos": 16.6
     },
     {
       "codigo": "CP16",
@@ -176,7 +176,7 @@
       "esperado": "Indicadores con totales; tabla por cancha ordenable; mapa de 7 días × 3 franjas con porcentajes.",
       "obtenido": "Mapa con 7 días × 3 franjas; ordenado por ingresos, primero: Fútbol 5 – Cancha 1.",
       "estado": "Aprobada",
-      "segundos": 3.7
+      "segundos": 3.5
     },
     {
       "codigo": "CP17",
@@ -187,7 +187,29 @@
       "esperado": "Tras recargar sigue con sesión; al cerrar, aviso «Cerraste sesión» y Mis reservas pide ingresar.",
       "obtenido": "La sesión sobrevivió a la recarga; al cerrarla se avisó y la ruta privada volvió a pedir ingreso.",
       "estado": "Aprobada",
-      "segundos": 3.3
+      "segundos": 4
+    },
+    {
+      "codigo": "CP18",
+      "funcionalidad": "Seña anticipada: el cliente paga y avisa; el complejo la registra y confirma (versión 1.1)",
+      "modulo": "Reservas / Agenda",
+      "previas": "El Potrero pide 30 % de seña en 2 h (alias de prueba). Lucas con sesión; la Cancha 1 libre el 2026-12-07 de 11 a 12.",
+      "pasos": "Lucas reserva las 11:00; en Mis reservas ve la seña, toca «Ya pagué» y carga el número de operación. Diego abre la reserva en la agenda, toca «Registrar seña» (viene completa), guarda y acepta confirmarla.",
+      "esperado": "Antes de confirmar se avisa la seña de $ 6.000; Mis reservas muestra monto, plazo y alias; la agenda marca «Seña informada»; tras registrarla la reserva queda Confirmada y Lucas lo ve solo.",
+      "obtenido": "Seña de $ 6.000 avisada antes de confirmar, informada por Lucas (OP 12345678), marcada en la agenda, registrada con el formulario ya completo y reserva Confirmada; Lucas lo vio sin recargar.",
+      "estado": "Aprobada",
+      "segundos": 17.5
+    },
+    {
+      "codigo": "CP19",
+      "funcionalidad": "Contraseña: el administrador la restablece y la persona la cambia en Mi perfil (versión 1.1)",
+      "modulo": "Acceso / Usuarios",
+      "previas": "Laura (administradora) con sesión; la cuenta de Lucas existe.",
+      "pasos": "Laura edita a Lucas y toca Restablecer contraseña; Lucas ingresa con la temporal, va a Mi perfil y elige su contraseña de siempre; cierra sesión y vuelve a ingresar con ella.",
+      "esperado": "Se muestra una contraseña temporal; Lucas entra con ella; «Contraseña cambiada»; vuelve a entrar con la nueva.",
+      "obtenido": "Contraseña temporal Cancha-••••! generada; Lucas entró con ella, la cambió en Mi perfil y volvió a entrar con la nueva.",
+      "estado": "Aprobada",
+      "segundos": 8.7
     }
   ]
 }

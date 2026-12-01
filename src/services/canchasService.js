@@ -27,7 +27,13 @@ export async function guardarComplejo (datos) {
     direccion: datos.direccion.trim(),
     telefono: datos.telefono.trim(),
     correo: datos.correo?.trim() || null,
-    activo: datos.activo ?? true
+    activo: datos.activo ?? true,
+    // Seña anticipada (script 09)
+    sena_porcentaje: Number(datos.sena_porcentaje || 0),
+    sena_plazo_min: Number(datos.sena_plazo_min || 120),
+    pago_alias: datos.pago_alias?.trim() || null,
+    pago_titular: datos.pago_titular?.trim() || null,
+    pago_link: datos.pago_link?.trim() || null
   }
   const consulta = datos.id
     ? sb().from('complejos').update(fila).eq('id', datos.id)

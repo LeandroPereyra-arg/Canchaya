@@ -33,7 +33,7 @@ const columnas = [
   { clave: 'horas', titulo: 'Horas reservadas', alinear: 'derecha', ordenable: true, valor: (f) => f.horasReservadas },
   { clave: 'ocupacion', titulo: 'Ocupación', ordenable: true },
   { clave: 'efectivo', titulo: 'Efectivo', alinear: 'derecha', ordenable: true },
-  { clave: 'transferencia', titulo: 'Transferencia', alinear: 'derecha', ordenable: true },
+  { clave: 'otros', titulo: 'Transferencia, MP y tarjeta', alinear: 'derecha', ordenable: true },
   { clave: 'ingresos', titulo: 'Total cobrado', alinear: 'derecha', ordenable: true }
 ]
 const filas = computed(() => (reporte.value?.porCancha || []).map((f) => ({ ...f, id: f.cancha.id })))
@@ -95,7 +95,7 @@ const horasTexto = (n) => n.toLocaleString('es-AR', { maximumFractionDigits: 1 }
         <StatCard icono="chart" titulo="Ocupación" :valor="`${reporte.totales.ocupacion} %`" :detalle="`${horasTexto(reporte.totales.horasReservadas)} de ${horasTexto(reporte.totales.horasDisponibles)}`" color="var(--info)" />
         <StatCard icono="calendar" titulo="Reservas" :valor="reporte.totales.reservas" detalle="Sin contar canceladas" />
         <StatCard icono="money" titulo="Total cobrado" :valor="moneda(reporte.totales.ingresos)" color="var(--pizarra)" />
-        <StatCard icono="money" titulo="Efectivo / transferencia" :valor="`${moneda(reporte.totales.efectivo)}`" :detalle="`Transferencias: ${moneda(reporte.totales.transferencia)}`" />
+        <StatCard icono="money" titulo="En efectivo" :valor="moneda(reporte.totales.efectivo)" :detalle="`Transferencia ${moneda(reporte.totales.transferencia)} · Mercado Pago ${moneda(reporte.totales.mercadoPago)} · Tarjeta ${moneda(reporte.totales.tarjeta)}`" />
       </div>
 
       <DataTable :columnas="columnas" :filas="filas" :cargando="cargando" descripcion="Ocupación e ingresos por cancha">
@@ -106,7 +106,7 @@ const horasTexto = (n) => n.toLocaleString('es-AR', { maximumFractionDigits: 1 }
           <span class="porcentaje">{{ valor }} %</span>
         </template>
         <template #celda-efectivo="{ valor }">{{ moneda(valor) }}</template>
-        <template #celda-transferencia="{ valor }">{{ moneda(valor) }}</template>
+        <template #celda-otros="{ valor }">{{ moneda(valor) }}</template>
         <template #celda-ingresos="{ valor }"><strong>{{ moneda(valor) }}</strong></template>
         <template #vacio><EmptyState icono="chart" titulo="No hay canchas para ese filtro" compacto /></template>
       </DataTable>

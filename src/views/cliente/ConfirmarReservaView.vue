@@ -9,7 +9,8 @@ import EmptyState from '@/components/feedback/EmptyState.vue'
 import ErrorCarga from '@/components/feedback/ErrorCarga.vue'
 import SkeletonLoader from '@/components/feedback/SkeletonLoader.vue'
 import { obtenerCancha } from '@/services/canchasService'
-import { crearReserva } from '@/services/reservasService'
+import { crearReserva, calcularSena } from '@/services/reservasService'
+import { SENA_PLAZOS } from '@/data/constantes'
 import { useSesion } from '@/composables/useSesion'
 import { useToast } from '@/composables/useToast'
 import { imagenCancha } from '@/assets/canchas'
@@ -31,6 +32,13 @@ const error = ref(null) // { titulo, mensaje, ocupado }
 const datosValidos = computed(() => canchaId && inicio && fin && !Number.isNaN(Date.parse(inicio)) && !Number.isNaN(Date.parse(fin)))
 const horas = computed(() => (datosValidos.value ? horasEntre(inicio, fin) : 0))
 const total = computed(() => (cancha.value ? cancha.value.precio_hora * horas.value : 0))
+// Seña anticipada que pide el complejo (script 09)
+const porcentajeSena = computed(() => cancha.value?.complejo?.sena_porcentaje || 0)
+const sena = computed(() => calcularSena(total.value, porcentajeSena.value))
+const plazoSena = computed(() => {
+  const min = cancha.value?.complejo?.sena_plazo_min || 120
+  return SENA_PLAZOS.find((p) => p.valor === min)?.texto || `${min} minutos`
+})
 
 const recargar = () => window.location.reload()
 
@@ -49,7 +57,9 @@ async function confirmar () {
   enviando.value = true
   try {
     await crearReserva({ cancha_id: canchaId, inicio, fin, cliente_id: usuario.value.id })
-    toast.exito('Reserva creada', `${formatoFechaLarga(inicio)} · ${formatoHora(inicio)} a ${formatoHora(fin)}`, { enlace: { texto: 'Ver en Mis reservas', to: { name: 'mis-reservas' } } })
+    const cuando = `${formatoFechaLarga(inicio)} · ${formatoHora(inicio)} a ${formatoHora(fin)}`
+    if (sena.value) toast.info('Reserva creada: falta pagar la seña', `${cuando}. Los datos para pagar ${moneda(sena.value)} están en Mis reservas.`)
+    else toast.exito('Reserva creada', cuando, { enlace: { texto: 'Ver en Mis reservas', to: { name: 'mis-reservas' } } })
     router.push({ name: 'mis-reservas' })
   } catch (e) {
     error.value = { titulo: e.message, ocupado: e.codigo === 'HORARIO_OCUPADO' }
@@ -97,13 +107,21 @@ function elegirOtro () {
           <div class="precio">
             <p class="fila-espaciada muted"><span>{{ moneda(cancha.precio_hora) }} × {{ horas.toLocaleString('es-AR') }} h</span><span>{{ moneda(total) }}</span></p>
             <p class="fila-espaciada total"><b>Total</b><b class="importe">{{ moneda(total) }}</b></p>
+            <template v-if="sena">
+              <p class="fila-espaciada sena"><span>Seña para confirmar ({{ porcentajeSena }} %)</span><b>{{ moneda(sena) }}</b></p>
+              <p class="fila-espaciada muted"><span>Resto, en el complejo</span><span>{{ moneda(total - sena) }}</span></p>
+            </template>
           </div>
         </div>
       </div>
 
+      <AlertBanner v-if="sena" tipo="aviso" :titulo="`Este complejo pide una seña de ${moneda(sena)}`" class="alerta">
+        Tenés {{ plazoSena }} para pagarla por transferencia{{ cancha.complejo.pago_link ? ' o Mercado Pago' : '' }}; los datos aparecen en Mis reservas al confirmar.
+        Si no se paga a tiempo, la reserva se cancela sola y el turno queda libre.
+      </AlertBanner>
       <AlertBanner tipo="info" titulo="Política de cancelación" class="alerta">
         Podés cancelar desde Mis reservas hasta {{ REGLAS.horasMinimasCancelacion }} h antes del turno. Después, comunicate con el complejo al {{ cancha.complejo.telefono }}.
-        La seña y el pago se abonan en el complejo.
+        <template v-if="!sena">La seña y el pago se abonan en el complejo.</template>
       </AlertBanner>
 
       <div class="acciones">
@@ -127,6 +145,7 @@ function elegirOtro () {
 .precio { border-top: 1px solid var(--borde); padding-top: 10px; }
 .precio p { margin: 0 0 4px; }
 .importe { font-family: var(--fuente-titulos); font-size: 26px; }
+.sena { border-top: 1px dashed var(--borde); padding-top: 6px; margin-top: 6px !important; color: #92400e; }
 .acciones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 @media (max-width: 639px) {
   .resumen { grid-template-columns: 1fr; }

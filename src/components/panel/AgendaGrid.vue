@@ -3,6 +3,7 @@
 // con los bloques de reservas y bloqueos ubicados según su horario (RF10).
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import EstadoBadge from '@/components/reservas/EstadoBadge.vue'
+import BaseIcon from '@/components/base/BaseIcon.vue'
 import { formatoHora, deMinutos } from '@/utils/fechas'
 import { moneda } from '@/utils/formato'
 import { MOTIVOS_BLOQUEO } from '@/data/constantes'
@@ -83,9 +84,11 @@ const lineaAhora = computed(() => {
             @click="emit('seleccionar', r)"
           >
             <strong>{{ r.titular }}</strong>
-            <span class="horario">{{ formatoHora(r.inicio) }}–{{ formatoHora(r.fin) }}<EstadoBadge v-if="esCorto(r)" :estado="r.estado" chico solo-icono /></span>
+            <span class="horario">{{ formatoHora(r.inicio) }}–{{ formatoHora(r.fin) }}<EstadoBadge v-if="esCorto(r)" :estado="r.estado" chico solo-icono /><span v-if="esCorto(r) && r.estado === 'pendiente' && r.sena_estado === 'informada'" class="marca-sena" title="Seña informada"><BaseIcon nombre="money" :tamano="12" /><span class="oculto-visual">Seña informada</span></span></span>
             <EstadoBadge v-if="!esCorto(r)" :estado="r.estado" chico />
-            <span v-if="!esCorto(r) && r.saldo > 0 && r.estado !== 'ausente'" class="extra">Saldo {{ moneda(r.saldo) }}</span>
+            <span v-if="!esCorto(r) && r.estado === 'pendiente' && r.sena_estado === 'informada'" class="extra sena-informada">Seña informada</span>
+            <span v-else-if="!esCorto(r) && r.estado === 'pendiente' && r.sena_estado === 'pendiente'" class="extra">Seña sin pagar</span>
+            <span v-else-if="!esCorto(r) && r.saldo > 0 && r.estado !== 'ausente'" class="extra">Saldo {{ moneda(r.saldo) }}</span>
           </button>
         </div>
         <div v-if="lineaAhora" class="ahora" :style="{ top: lineaAhora.top }">
@@ -114,6 +117,8 @@ const lineaAhora = computed(() => {
 .bloque strong { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .bloque span { color: var(--texto-2); }
 .bloque .extra { font-size: 11.5px; }
+.bloque .sena-informada { font-weight: 700; color: #1e3a8a; }
+.marca-sena { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #dbeafe; color: #1e3a8a; margin-left: 4px; flex-shrink: 0; }
 /* Sin esto, el nombre (que tiene overflow: hidden) se achicaba a 0 px cuando el contenido no entraba */
 .bloque > * { flex-shrink: 0; }
 .horario { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }

@@ -38,7 +38,11 @@ const RESTRICCIONES = {
   complejos_telefono_valido: ['Ingresá un teléfono válido (entre 8 y 15 números).', 'telefono'],
   perfiles_telefono_valido: ['Ingresá un teléfono válido (entre 8 y 15 números).', 'telefono'],
   complejos_correo_valido: ['Ingresá un correo válido.', 'correo'],
-  bloqueos_detalle_si_otro: ['Contá brevemente el motivo del bloqueo.', 'detalle']
+  bloqueos_detalle_si_otro: ['Contá brevemente el motivo del bloqueo.', 'detalle'],
+  complejos_sena_con_datos: ['Para pedir seña, cargá el alias o CBU, o un link de pago.', 'pago_alias'],
+  complejos_datos_pago: ['Revisá los datos de pago: el link tiene que empezar con https://.', 'pago_link'],
+  complejos_sena_porcentaje: ['El porcentaje de la seña va de 0 a 100.', 'sena_porcentaje'],
+  reservas_sena_comprobante: ['El número de operación puede tener hasta 80 caracteres.', 'comprobante']
 }
 
 const CODIGOS_PROPIOS = { CY001: 'HORARIO_OCUPADO', CY002: 'RESERVAS_EN_FRANJA' }

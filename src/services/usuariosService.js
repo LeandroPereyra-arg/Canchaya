@@ -62,6 +62,22 @@ export async function cambiarClave (clave) {
   if (error) throw traducirErrorAuth(error)
 }
 
+/**
+ * El administrador le pone una contraseña temporal a otra cuenta, cuando el
+ * correo de recuperación no llega (script 09). La persona después la cambia
+ * desde Mi perfil.
+ */
+export async function restablecerClaveDeUsuario (usuarioId, clave) {
+  await ejecutar(sb().rpc('admin_restablecer_clave', { p_usuario: usuarioId, p_clave: clave }))
+}
+
+/** Contraseña temporal fácil de dictar: palabra, número y símbolo (por ejemplo, Cancha-4821!) */
+export function claveTemporal () {
+  const palabras = ['Cancha', 'Pelota', 'Arco', 'Gol', 'Tenis', 'Padel', 'Turno', 'Red']
+  const azar = (n) => (typeof crypto !== 'undefined' && crypto.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0] : Math.floor(Math.random() * 2 ** 32)) % n
+  return `${palabras[azar(palabras.length)]}-${1000 + azar(9000)}!`
+}
+
 export async function cerrarSesion () {
   const { error } = await sb().auth.signOut()
   if (error) throw traducirErrorAuth(error)

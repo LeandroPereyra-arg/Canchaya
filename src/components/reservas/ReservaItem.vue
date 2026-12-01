@@ -36,6 +36,7 @@ const mes = computed(() => fecha.value.toLocaleDateString('es-AR', { month: 'sho
       <div><dt>Saldo</dt><dd class="negrita">{{ moneda(reserva.saldo) }}</dd></div>
     </dl>
     <div v-if="$slots.acciones" class="acciones"><slot name="acciones" /></div>
+    <div v-if="$slots.pie" class="pie"><slot name="pie" /></div>
   </article>
 </template>
 
@@ -58,6 +59,7 @@ const mes = computed(() => fecha.value.toLocaleDateString('es-AR', { month: 'sho
 .montos dt { color: var(--texto-2); font-size: 12px; }
 .montos dd { margin: 0; }
 .acciones { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.pie { grid-column: 1 / -1; }
 @media (max-width: 1023px) {
   .item { grid-template-columns: 64px 1fr auto; }
   .montos { grid-column: 2 / -1; }

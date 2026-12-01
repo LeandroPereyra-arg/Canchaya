@@ -31,6 +31,7 @@ export function adaptarReserva (r) {
     precio_total: Number(r.precio_total),
     pagado: Number(r.pagado ?? 0),
     saldo: Number(r.saldo ?? 0),
+    sena_requerida: r.sena_requerida == null ? null : Number(r.sena_requerida),
     cancha: r.cancha ? { ...r.cancha, precio_hora: Number(r.cancha.precio_hora) } : null,
     pagos: r.pagos || []
   }
@@ -132,6 +133,18 @@ export async function listarReservasCliente (clienteId) {
 }
 
 /** ¿Puede el cliente cancelar esta reserva? (RN04: hasta 12 h antes). Solo para mostrar u ocultar el botón; la base lo vuelve a controlar. */
+/** El cliente avisa que pagó la seña, con el número de operación (script 09) */
+export async function informarSena (reservaId, comprobante) {
+  await ejecutar(sb().rpc('informar_sena', { p_reserva: reservaId, p_comprobante: comprobante }))
+  return obtenerReserva(reservaId)
+}
+
+/** Monto de la seña que pide un complejo para un total (igual que la base: redondeado hacia arriba a $ 100) */
+export function calcularSena (total, porcentaje) {
+  if (!porcentaje) return 0
+  return Math.ceil((total * porcentaje) / 100 / 100) * 100
+}
+
 export function puedeCancelarCliente (reserva, ahora = new Date()) {
   if (!ESTADOS_ACTIVOS.includes(reserva.estado)) return false
   return horasEntre(ahora, reserva.inicio) >= REGLAS.horasMinimasCancelacion

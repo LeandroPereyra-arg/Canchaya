@@ -210,8 +210,9 @@ select pg_temp.probar('Ve el motivo de los bloqueos de su complejo', 'diego@elpo
   'select * from ocupacion_cancha(''aa000000-0000-4000-8000-000000000001'', pg_temp.en_dia(0, ''00:00''), pg_temp.en_dia(7, ''00:00'')) where motivo is not null', 'filas=1');
 select pg_temp.probar('No ve perfiles de clientes ajenos a su complejo', 'diego@elpotrero.com',
   'select * from perfiles where correo = ''carlos.medina@correo.com''', 'filas=0');
-select pg_temp.probar('Busca clientes para una reserva manual: los 5 activos (Carlos está desactivado)', 'diego@elpotrero.com',
-  'select * from buscar_clientes('''')', 'filas=5');
+-- (Lo esperado se cuenta en la base: así la prueba sirve aunque se agreguen cuentas de prueba)
+select pg_temp.probar('Busca clientes para una reserva manual: solo los activos (Carlos está desactivado)', 'diego@elpotrero.com',
+  'select * from buscar_clientes('''')', 'filas=' || (select count(*) from public.perfiles where rol = 'cliente' and activo));
 select pg_temp.probar('Carga una reserva manual: nace Confirmada (RN11)', 'diego@elpotrero.com',
   'insert into reservas (cancha_id, inicio, fin, precio_total, nombre_contacto, telefono_contacto) values (''aa000000-0000-4000-8000-000000000001'', pg_temp.en_dia(3, ''12:00''), pg_temp.en_dia(3, ''13:00''), 1, ''Los Halcones'', ''11 4000-2222'') returning estado', 'valor=confirmada');
 select pg_temp.probar('Reserva manual sin nombre ni teléfono: rechazada (RN11)', 'diego@elpotrero.com',
@@ -259,7 +260,7 @@ select pg_temp.probar('No ve el reporte de otros complejos', 'diego@elpotrero.co
 select pg_temp.probar('Ve todas las reservas (23 + 5 auxiliares)', 'admin@canchaya.com',
   'select * from reservas', 'filas=28');
 select pg_temp.probar('Ve todas las cuentas', 'admin@canchaya.com',
-  'select * from perfiles', 'filas=9');
+  'select * from perfiles', 'filas=' || (select count(*) from public.perfiles));
 select pg_temp.probar('Crea un complejo', 'admin@canchaya.com',
   'insert into complejos (nombre, direccion, telefono) values (''Complejo Oeste'', ''Av. Rivadavia 9000'', ''11 4600-1234'')', 'afectadas=1');
 select pg_temp.probar('No repite el nombre de un complejo', 'admin@canchaya.com',

@@ -5,6 +5,7 @@ import BaseSelect from '@/components/base/BaseSelect.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseModal from '@/components/base/BaseModal.vue'
 import ReservaItem from '@/components/reservas/ReservaItem.vue'
+import SenaPendiente from '@/components/reservas/SenaPendiente.vue'
 import PagosList from '@/components/reservas/PagosList.vue'
 import EstadoBadge from '@/components/reservas/EstadoBadge.vue'
 import EmptyState from '@/components/feedback/EmptyState.vue'
@@ -13,7 +14,7 @@ import ErrorCarga from '@/components/feedback/ErrorCarga.vue'
 import { useCarga } from '@/composables/useCarga'
 import { useCambiosEnVivo } from '@/composables/useCambiosEnVivo'
 import { ordenarFilas } from '@/utils/orden'
-import { listarReservasCliente, cancelarReserva, puedeCancelarCliente } from '@/services/reservasService'
+import { listarReservasCliente, cancelarReserva, puedeCancelarCliente, informarSena } from '@/services/reservasService'
 import { useSesion } from '@/composables/useSesion'
 import { useToast } from '@/composables/useToast'
 import { useConfirmacion } from '@/composables/useConfirmacion'
@@ -49,6 +50,24 @@ async function cargar ({ silenciosa = false } = {}) {
 onMounted(cargar)
 // Cuando el complejo confirma, cancela o registra un pago, la lista se actualiza sola (RF19)
 useCambiosEnVivo({ tablas: ['reservas', 'pagos'], filtro: (t) => (t === 'reservas' ? `cliente_id=eq.${usuario.value.id}` : null), alCambiar: () => cargar({ silenciosa: true }), intervalo: 0 })
+
+// Seña anticipada: el cliente avisa que la pagó (script 09)
+const informando = ref('')
+const errorSena = ref({})
+const muestraSena = (r) => r.estado === 'pendiente' && ['pendiente', 'informada'].includes(r.sena_estado)
+async function avisarSena (r, comprobante) {
+  informando.value = r.id
+  errorSena.value = {}
+  try {
+    await informarSena(r.id, comprobante)
+    toast.exito('Le avisamos al complejo', 'Cuando verifique la seña, tu reserva va a quedar confirmada.')
+    await cargar({ silenciosa: true })
+  } catch (e) {
+    errorSena.value = { [r.id]: e.message }
+  } finally {
+    informando.value = ''
+  }
+}
 
 async function cancelar (r) {
   const ok = await confirmar({
@@ -123,6 +142,9 @@ async function cancelar (r) {
               Cancelación no disponible
             </span>
           </template>
+        </template>
+        <template v-if="pestana === 'proximas' && muestraSena(r)" #pie>
+          <SenaPendiente :reserva="r" :enviando="informando === r.id" :error="errorSena[r.id] || ''" @informar="(c) => avisarSena(r, c)" />
         </template>
       </ReservaItem>
     </div>

@@ -1,6 +1,6 @@
 {
   "name": "canchaya-web",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "CanchaYa: sistema web de reservas de canchas deportivas (Vue 3 + Supabase)",
   "type": "module",

@@ -3,7 +3,8 @@
 import { reactive, ref, computed, onMounted } from 'vue'
 import BaseInput from '@/components/base/BaseInput.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
-import { actualizarMisDatos } from '@/services/usuariosService'
+import { actualizarMisDatos, cambiarClave } from '@/services/usuariosService'
+import { useValidacionEnVivo } from '@/composables/useValidacionEnVivo'
 import { listarComplejos } from '@/services/canchasService'
 import { useSesion, useCerrarSesion } from '@/composables/useSesion'
 import { useToast } from '@/composables/useToast'
@@ -51,6 +52,32 @@ async function guardar () {
 }
 
 const salir = useCerrarSesion()
+
+// Cambiar la contraseña con la sesión iniciada
+const clave = reactive({ nueva: '', repetir: '' })
+const erroresClave = ref({})
+const guardandoClave = ref(false)
+const reglasClave = {
+  nueva: [requerido('Elegí una contraseña nueva.'), minLongitud(8, 'La contraseña tiene que tener al menos 8 caracteres.'), maxLongitud(72)],
+  repetir: [requerido('Repetí la contraseña.'), (v, d) => (v !== d.nueva ? 'Las contraseñas no coinciden.' : '')]
+}
+const validarClave = useValidacionEnVivo(clave, reglasClave, erroresClave)
+async function guardarClave () {
+  const r = validar(clave, reglasClave)
+  erroresClave.value = r.errores
+  if (!r.valido) return
+  guardandoClave.value = true
+  try {
+    await cambiarClave(clave.nueva)
+    Object.assign(clave, { nueva: '', repetir: '' })
+    erroresClave.value = {}
+    toast.exito('Contraseña cambiada', 'La próxima vez ingresá con la contraseña nueva.')
+  } catch (e) {
+    erroresClave.value = { nueva: e.message }
+  } finally {
+    guardandoClave.value = false
+  }
+}
 </script>
 
 <template>
@@ -77,6 +104,17 @@ const salir = useCerrarSesion()
       </div>
     </form>
 
+    <form class="tarjeta tarjeta-cuerpo pila bloque-clave" novalidate @submit.prevent="guardarClave">
+      <h2 class="tarjeta-titulo">Cambiar contraseña</h2>
+      <div class="grilla-2">
+        <BaseInput v-model="clave.nueva" etiqueta="Contraseña nueva" tipo="password" autocomplete="new-password" requerido ayuda="Al menos 8 caracteres." :error="erroresClave.nueva" @blur="validarClave('nueva')" />
+        <BaseInput v-model="clave.repetir" etiqueta="Repetir contraseña" tipo="password" autocomplete="new-password" requerido :error="erroresClave.repetir" @blur="validarClave('repetir')" />
+      </div>
+      <div class="acciones">
+        <BaseButton tipo="submit" variante="secundario" icono="lock" :cargando="guardandoClave" texto-cargando="Guardando…">Cambiar contraseña</BaseButton>
+      </div>
+    </form>
+
     <section class="tarjeta tarjeta-cuerpo sesion">
       <div>
         <h2 class="tarjeta-titulo">Sesión</h2>
@@ -91,6 +129,7 @@ const salir = useCerrarSesion()
 .estrecha { max-width: 760px; }
 .avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--pizarra); color: #fff; font-weight: 700; font-size: 19px; display: flex; align-items: center; justify-content: center; flex: none; }
 .acciones { display: flex; justify-content: flex-end; }
+.bloque-clave { margin-top: 16px; }
 .sesion { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .sesion .tarjeta-titulo { margin-bottom: 2px; }
 .sesion p { margin: 0; }

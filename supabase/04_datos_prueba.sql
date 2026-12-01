@@ -1,5 +1,5 @@
 -- =====================================================================
--- CanchaYa · Etapa 6 · Script 04: datos de prueba
+-- CanchaYa · Script 04: datos de prueba (requiere 01, 02, 03 y 09)
 -- ---------------------------------------------------------------------
 -- Datos ficticios, coherentes con las relaciones y restricciones:
 -- 3 complejos, 10 canchas, 66 horarios, 23 reservas, 15 pagos y
@@ -196,18 +196,31 @@ select ('f0000000-0000-4000-8000-0000000000' || lpad(n::text, 2, '0'))::uuid,
     ( 2,  3, 'sena', 10000, 'transferencia',  -1, 'MP-58213',  'diego@elpotrero.com'),
     ( 3,  5, 'pago', 30000, 'efectivo',        0, null,        'diego@elpotrero.com'),
     ( 4,  7, 'pago', 30000, 'transferencia',  -1, 'BNA-77120', 'diego@elpotrero.com'),
-    ( 5,  8, 'sena', 16000, 'transferencia',  -1, 'MP-58977',  'diego@elpotrero.com'),
+    ( 5,  8, 'sena', 16000, 'mercado_pago',   -1, 'MP-58977',  'diego@elpotrero.com'),
     ( 6,  9, 'pago', 24000, 'efectivo',        0, null,        'diego@elpotrero.com'),
     ( 7, 10, 'sena', 16000, 'efectivo',       -2, null,        'diego@elpotrero.com'),
     ( 8, 14, 'sena',  8000, 'transferencia',   0, 'MP-60011',  'sofia@clubnorte.com'),
     ( 9, 15, 'sena',  7000, 'transferencia',   0, 'MP-60104',  'sofia@clubnorte.com'),
     (10, 18, 'pago', 20000, 'efectivo',       -3, null,        'diego@elpotrero.com'),
     (11, 20, 'sena', 10000, 'transferencia', -11, 'MP-51002',  'diego@elpotrero.com'),
-    (12, 21, 'pago', 18000, 'efectivo',       -2, null,        'admin@canchaya.com'),
+    (12, 21, 'pago', 18000, 'tarjeta',        -2, null,        'admin@canchaya.com'),
     (13, 22, 'pago', 20000, 'transferencia',  -1, 'BNA-77001', 'diego@elpotrero.com'),
     (14, 23, 'sena', 20000, 'efectivo',       -3, null,        'diego@elpotrero.com'),
     (15, 23, 'pago', 22000, 'efectivo',       -1, null,        'diego@elpotrero.com')
   ) as f(n, reserva, tipo, monto, metodo, dia, comprobante, por);
+
+-- ---------------------------------------------------------------------
+-- Seña anticipada (script 09): El Potrero pide el 30 % del turno a
+-- quien reserva en línea, a pagar dentro de 2 horas. Los otros dos
+-- complejos no piden seña. El alias es de prueba: no transferir.
+-- ---------------------------------------------------------------------
+update public.complejos
+   set sena_porcentaje = case when id = 'c0000000-0000-4000-8000-000000000001' then 30 else 0 end,
+       sena_plazo_min = 120,
+       pago_alias = case when id = 'c0000000-0000-4000-8000-000000000001' then 'ALIAS.DE.PRUEBA' end,
+       pago_titular = case when id = 'c0000000-0000-4000-8000-000000000001' then 'El Potrero (datos de prueba)' end,
+       pago_link = null
+ where id in ('c0000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-000000000002', 'c0000000-0000-4000-8000-000000000003');
 
 -- ---------------------------------------------------------------------
 -- Resumen de lo cargado

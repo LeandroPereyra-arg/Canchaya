@@ -150,8 +150,10 @@ async function caso (formulario, descripcion, datos, esperados, obtener) {
   await p.goto(`${BASE}/panel/bloqueos`)
   await p.getByRole('button', { name: 'Nuevo bloqueo' }).click()
   const modal = p.getByRole('dialog')
-  await caso('Bloquear horario', 'Sin completar', 'Todo vacío',
-    { Cancha: 'Elegí la cancha', Desde: 'hora de inicio', Hasta: 'hora de fin' },
+  // La cancha viene elegida (la primera del complejo): se espera a que carguen
+  await modal.getByLabel('Cancha').locator('option').first().waitFor({ state: 'attached', timeout: 10000 })
+  await caso('Bloquear horario', 'Sin horario', 'Desde y hasta vacíos (la cancha viene elegida)',
+    { Desde: 'hora de inicio', Hasta: 'hora de fin' },
     async () => { await modal.getByRole('button', { name: 'Bloquear' }).click(); return { lista: await errores(modal), seEnvio: !(await modal.isVisible()) } })
   await caso('Bloquear horario', 'Fin antes del inicio y motivo «Otro» sin detalle', 'Desde 20:00, hasta 18:00, motivo Otro',
     { Hasta: 'posterior al inicio', Detalle: 'motivo' },
@@ -200,6 +202,23 @@ async function caso (formulario, descripcion, datos, esperados, obtener) {
       await modal.getByLabel('Correo (opcional)').fill('club@')
       await modal.getByRole('button', { name: 'Guardar' }).click()
       return { lista: await errores(modal), seEnvio: !(await modal.isVisible()) }
+    })
+  await caso('Complejo (alta)', 'Pide seña sin datos para pagarla', 'Seña 30 %, sin alias ni link de pago',
+    { 'Alias o CBU/CVU': 'cargá el alias' },
+    async () => {
+      await modal.getByLabel('Seña', { exact: true }).selectOption('30')
+      await modal.getByRole('button', { name: 'Guardar' }).click()
+      return { lista: await errores(modal), seEnvio: !(await modal.isVisible()) }
+    })
+  await caso('Complejo (alta)', 'Link de pago que no es una dirección https', 'Link «mercadopago.com»',
+    { 'Link de pago': 'https://' },
+    async () => {
+      await modal.getByLabel('Link de pago de Mercado Pago (opcional)').fill('mercadopago.com')
+      await modal.getByRole('button', { name: 'Guardar' }).click()
+      const lista = await errores(modal)
+      await modal.getByLabel('Link de pago de Mercado Pago (opcional)').fill('')
+      await modal.getByLabel('Seña', { exact: true }).selectOption('0')
+      return { lista, seEnvio: !(await modal.isVisible()) }
     })
   await caso('Complejo (alta)', 'Nombre repetido', 'Nombre «el potrero» (ya existe)',
     { Nombre: 'Ya existe un complejo' },

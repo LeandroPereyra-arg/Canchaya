@@ -197,7 +197,7 @@ await caso({
   codigo: 'CP04', funcionalidad: 'Reserva en línea completa (RF05, RF06, RN03)', modulo: 'Reservas',
   previas: `Martina con sesión; la Cancha 1 de El Potrero libre el ${DIA} de 15 a 16.`,
   pasos: 'Abrir la cancha; elegir el día; tocar el turno de las 15:00 (marca 1 h); Continuar; Confirmar reserva; ir a Mis reservas.',
-  esperado: 'Aviso «Reserva creada»; en Mis reservas aparece Pendiente, de 15:00 a 16:00, total $ 20.000.'
+  esperado: 'Aviso «Reserva creada»; en Mis reservas aparece Pendiente, de 15:00 a 16:00, total $ 20.000, con la seña de $ 6.000 (30 %) por pagar.'
 }, async () => {
   const p = await contexto()
   await ingresar(p, 'martina@correo.com')
@@ -220,7 +220,8 @@ await caso({
   await p.context().close()
   comprobar(aviso.includes('Reserva creada'), `aviso: «${aviso}»`)
   comprobar(/15:00\s*[–-]\s*16:00/.test(lista) && lista.includes('20.000'), 'la reserva no aparece con horario y total')
-  return `Reserva creada y listada como Pendiente, $ 20.000. Turnos cargados en ${(msTurnos / 1000).toFixed(1)} s.`
+  comprobar(lista.includes('Pagá la seña de $6.000'), 'no muestra la seña a pagar')
+  return `Reserva creada y listada como Pendiente, $ 20.000, con la seña de $ 6.000 por pagar. Turnos cargados en ${(msTurnos / 1000).toFixed(1)} s.`
 })
 
 await caso({
@@ -288,9 +289,10 @@ await caso({
   const hayModal = await diego.getByRole('dialog').count()
   if (hayModal) await diego.getByRole('dialog').getByRole('button', { name: /Confirmar|Sí/ }).last().click()
   await diego.getByText('Confirmada').first().waitFor({ timeout: 10000 })
-  await diego.getByRole('button', { name: 'Registrar pago' }).click()
+  await diego.getByRole('button', { name: /Registrar (pago|seña)/ }).click()
   const modal = diego.getByRole('dialog')
   await modal.getByLabel('Monto ($)').fill('5000')
+  await modal.getByLabel('Método').selectOption('efectivo')
   await modal.getByRole('button', { name: 'Guardar pago' }).click()
   await diego.getByText('15.000').first().waitFor({ timeout: 10000 })
   await captura(diego, 'cp07-agenda-pago')
@@ -589,6 +591,99 @@ await caso({
   await p.context().close()
   comprobar(aviso.includes('Cerraste sesión'), `aviso: «${aviso}»`)
   return 'La sesión sobrevivió a la recarga; al cerrarla se avisó y la ruta privada volvió a pedir ingreso.'
+})
+
+await caso({
+  codigo: 'CP18', funcionalidad: 'Seña anticipada: el cliente paga y avisa; el complejo la registra y confirma (versión 1.1)', modulo: 'Reservas / Agenda',
+  previas: `El Potrero pide 30 % de seña en 2 h (alias de prueba). Lucas con sesión; la Cancha 1 libre el ${DIA} de 11 a 12.`,
+  pasos: 'Lucas reserva las 11:00; en Mis reservas ve la seña, toca «Ya pagué» y carga el número de operación. Diego abre la reserva en la agenda, toca «Registrar seña» (viene completa), guarda y acepta confirmarla.',
+  esperado: 'Antes de confirmar se avisa la seña de $ 6.000; Mis reservas muestra monto, plazo y alias; la agenda marca «Seña informada»; tras registrarla la reserva queda Confirmada y Lucas lo ve solo.'
+}, async () => {
+  const lucas = await contexto()
+  await ingresar(lucas, 'lucas.f@correo.com')
+  await lucas.waitForURL((u) => !u.pathname.includes('ingresar'), { timeout: 15000 })
+  await lucas.goto(`${BASE}/canchas/${CANCHA_1}?fecha=${DIA}`)
+  await lucas.getByRole('button', { name: /^11:00 Libre/ }).click()
+  await lucas.getByText(/pide una seña del 30 %/).first().waitFor({ timeout: 10000 })
+  await lucas.getByRole('button', { name: 'Continuar' }).first().click()
+  await lucas.waitForURL(/\/reservar/)
+  await lucas.getByText('Este complejo pide una seña de $6.000').waitFor({ timeout: 10000 })
+  await captura(lucas, 'cp18-confirmar-con-sena')
+  await lucas.getByRole('button', { name: 'Confirmar reserva' }).click()
+  await lucas.waitForURL(/\/mis-reservas/, { timeout: 15000 })
+  const bloque = lucas.locator('.sena').first()
+  await bloque.waitFor({ timeout: 10000 })
+  const textoSena = await bloque.innerText()
+  comprobar(textoSena.includes('Pagá la seña de $6.000') && textoSena.includes('ALIAS.DE.PRUEBA'), `bloque de seña: «${textoSena.slice(0, 120)}»`)
+  await captura(lucas, 'cp18-mis-reservas-sena')
+  await bloque.getByRole('button', { name: 'Ya pagué' }).click()
+  await bloque.getByLabel(/Número de operación/).fill('OP 12345678')
+  await bloque.getByRole('button', { name: 'Avisar al complejo' }).click()
+  await lucas.getByText('Avisaste que pagaste la seña').waitFor({ timeout: 10000 })
+
+  const diego = await contexto()
+  await ingresar(diego, 'diego@elpotrero.com')
+  await diego.waitForURL(/\/panel/, { timeout: 15000 })
+  await diego.goto(`${BASE}/panel?fecha=${DIA}`)
+  const turno = diego.getByRole('button', { name: /Lucas Fernández 11:00/ })
+  await turno.waitFor({ timeout: 15000 })
+  comprobar((await turno.innerText()).includes('Seña informada'), 'la agenda no marca la seña informada')
+  await turno.click()
+  await diego.getByText(/El cliente avisó que pagó la seña de \$6\.000 \(operación OP 12345678\)/).waitFor({ timeout: 10000 })
+  await captura(diego, 'cp18-panel-sena-informada')
+  await diego.getByRole('button', { name: 'Registrar seña' }).click()
+  const modal = diego.getByRole('dialog')
+  const monto = await modal.getByLabel('Monto ($)').inputValue()
+  const metodo = await modal.getByLabel('Método').inputValue()
+  const comprobante = await modal.getByLabel(/operación o comprobante/).inputValue()
+  comprobar(monto === '6000' && metodo === 'transferencia' && comprobante === 'OP 12345678', `formulario: ${monto} · ${metodo} · ${comprobante}`)
+  await modal.getByRole('button', { name: 'Guardar pago' }).click()
+  await diego.getByRole('dialog').getByRole('button', { name: 'Sí, confirmar' }).click()
+  await diego.getByText('Reserva confirmada').first().waitFor({ timeout: 10000 })
+  const item = lucas.locator('.lista > *', { hasText: '11:00' })
+  await item.getByText('Confirmada').waitFor({ timeout: 15000 })
+  const quedaBloque = await item.locator('.sena').count()
+  await lucas.context().close(); await diego.context().close()
+  comprobar(quedaBloque === 0, 'el aviso de seña sigue en Mis reservas')
+  return 'Seña de $ 6.000 avisada antes de confirmar, informada por Lucas (OP 12345678), marcada en la agenda, registrada con el formulario ya completo y reserva Confirmada; Lucas lo vio sin recargar.'
+})
+
+await caso({
+  codigo: 'CP19', funcionalidad: 'Contraseña: el administrador la restablece y la persona la cambia en Mi perfil (versión 1.1)', modulo: 'Acceso / Usuarios',
+  previas: 'Laura (administradora) con sesión; la cuenta de Lucas existe.',
+  pasos: 'Laura edita a Lucas y toca Restablecer contraseña; Lucas ingresa con la temporal, va a Mi perfil y elige su contraseña de siempre; cierra sesión y vuelve a ingresar con ella.',
+  esperado: 'Se muestra una contraseña temporal; Lucas entra con ella; «Contraseña cambiada»; vuelve a entrar con la nueva.'
+}, async () => {
+  const laura = await contexto()
+  await ingresar(laura, 'admin@canchaya.com')
+  await laura.waitForURL(/\/admin/, { timeout: 15000 })
+  await laura.goto(`${BASE}/admin/usuarios`)
+  await laura.getByLabel('Buscar').fill('lucas')
+  await laura.getByRole('button', { name: 'Editar' }).first().click()
+  const modal = laura.getByRole('dialog').first()
+  await modal.getByRole('button', { name: 'Restablecer contraseña' }).click()
+  await laura.getByRole('dialog').getByRole('button', { name: 'Sí, restablecer' }).click()
+  await laura.getByText('Contraseña temporal').waitFor({ timeout: 10000 })
+  const temporal = (await laura.locator('.clave-nueva b').innerText()).trim()
+  await captura(laura, 'cp19-clave-temporal')
+  await laura.context().close()
+  comprobar(/^[A-Za-z]+-\d{4}!$/.test(temporal), `contraseña temporal rara: ${temporal}`)
+
+  const lucas = await contexto()
+  await ingresar(lucas, 'lucas.f@correo.com', temporal)
+  await lucas.waitForURL((u) => !u.pathname.includes('ingresar'), { timeout: 15000 })
+  await lucas.goto(`${BASE}/perfil`)
+  await lucas.getByLabel('Contraseña nueva').fill(CLAVE)
+  await lucas.getByLabel('Repetir contraseña').fill(CLAVE)
+  await lucas.getByRole('button', { name: 'Cambiar contraseña' }).click()
+  const aviso = await textoAviso(lucas)
+  await lucas.getByRole('button', { name: 'Cerrar sesión' }).click()
+  await espera(1000)
+  await ingresar(lucas, 'lucas.f@correo.com')
+  await lucas.waitForURL((u) => !u.pathname.includes('ingresar'), { timeout: 15000 })
+  await lucas.context().close()
+  comprobar(aviso.includes('Contraseña cambiada'), `aviso: «${aviso}»`)
+  return `Contraseña temporal ${temporal.replace(/\d/g, '•')} generada; Lucas entró con ella, la cambió en Mi perfil y volvió a entrar con la nueva.`
 })
 
 await navegador.close()

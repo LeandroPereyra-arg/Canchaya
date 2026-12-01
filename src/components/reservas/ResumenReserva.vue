@@ -7,6 +7,7 @@ import BaseButton from '@/components/base/BaseButton.vue'
 import { formatoFechaLarga, formatoFechaCorta, formatoHora, horasEntre } from '@/utils/fechas'
 import { moneda, duracion } from '@/utils/formato'
 import { REGLAS } from '@/data/constantes'
+import { calcularSena } from '@/services/reservasService'
 
 const props = defineProps({
   cancha: { type: Object, default: null },
@@ -20,6 +21,8 @@ const emit = defineEmits(['continuar'])
 
 const minutos = computed(() => props.seleccion ? Math.round(horasEntre(props.seleccion.inicio, props.seleccion.fin) * 60) : 0)
 const total = computed(() => props.cancha ? props.cancha.precio_hora * (minutos.value / 60) : 0)
+// Seña anticipada del complejo (script 09); el personal no la cobra en las reservas manuales
+const porcentajeSena = computed(() => props.cancha?.complejo?.sena_porcentaje || 0)
 const valida = computed(() => minutos.value >= REGLAS.minutosMinimosReserva)
 </script>
 
@@ -36,6 +39,7 @@ const valida = computed(() => minutos.value >= REGLAS.minutosMinimosReserva)
           <span>{{ moneda(total) }}</span>
         </p>
         <p class="fila-espaciada total"><b>Total</b><b class="importe">{{ moneda(total) }}</b></p>
+        <p v-if="mostrarPolitica && porcentajeSena" class="sena"><BaseIcon nombre="money" :tamano="15" />Este complejo pide una seña del {{ porcentajeSena }} % ({{ moneda(calcularSena(total, porcentajeSena)) }}) para confirmar el turno.</p>
         <p v-if="!valida" class="minimo"><BaseIcon nombre="alert-circle" :tamano="15" />La reserva mínima es de 1 hora.</p>
       </template>
       <p v-else class="muted vacio">Elegí un horario libre en el calendario.</p>
@@ -66,6 +70,8 @@ const valida = computed(() => minutos.value >= REGLAS.minutosMinimosReserva)
 .dato :deep(svg) { color: var(--verde); }
 hr { border: 0; border-top: 1px solid var(--borde); margin: 12px 0 10px; }
 .total { margin: 4px 0 14px; }
+.sena { display: flex; gap: 6px; align-items: flex-start; font-size: 13px; color: #92400e; background: #fffaeb; border-radius: 8px; padding: 7px 9px; margin: -6px 0 12px; }
+.sena :deep(svg) { flex: none; margin-top: 2px; }
 .importe { font-family: var(--fuente-titulos); font-size: 24px; }
 .vacio { margin: 0 0 14px; font-size: 14px; }
 .minimo { display: flex; gap: 6px; align-items: center; color: var(--aviso); font-size: 13px; margin: -6px 0 12px; }

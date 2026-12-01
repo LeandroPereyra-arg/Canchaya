@@ -23,7 +23,11 @@ export async function obtenerReporte ({ desde, hasta, complejoId = '' }) {
       ocupacion: horasDisponibles ? Math.round((horasReservadas / horasDisponibles) * 100) : 0,
       ingresos: Number(f.ingresos),
       efectivo: Number(f.efectivo),
-      transferencia: Number(f.transferencia)
+      transferencia: Number(f.transferencia),
+      mercadoPago: Number(f.mercado_pago ?? 0),
+      tarjeta: Number(f.tarjeta ?? 0),
+      // Todo lo que no es efectivo: transferencia, Mercado Pago y tarjeta
+      otros: Number(f.ingresos) - Number(f.efectivo)
     }
   }).sort((a, b) => b.ocupacion - a.ocupacion)
 
@@ -38,7 +42,10 @@ export async function obtenerReporte ({ desde, hasta, complejoId = '' }) {
       ocupacion: horasDisp ? Math.round((sum('horasReservadas') / horasDisp) * 100) : 0,
       ingresos: sum('ingresos'),
       efectivo: sum('efectivo'),
-      transferencia: sum('transferencia')
+      transferencia: sum('transferencia'),
+      mercadoPago: sum('mercadoPago'),
+      tarjeta: sum('tarjeta'),
+      otros: sum('otros')
     }
   }
 }
