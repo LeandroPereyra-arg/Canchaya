@@ -1,26 +1,30 @@
 <script setup>
-// Logo de CanchaYa: cancha estilizada con el círculo central en lima
-defineProps({
-  claro: { type: Boolean, default: false }, // texto blanco sobre fondo oscuro
-  tamano: { type: Number, default: 30 },
-  soloIcono: { type: Boolean, default: false }
+// Logo de CanchaYa. Sobre fondos claros se muestra con su fondo negro
+// redondeado; sobre fondos oscuros (claro = true), la versión sin fondo.
+import { computed } from 'vue'
+import logo from '@/assets/marca/logo.webp'
+import logoSinFondo from '@/assets/marca/logo-transparente.webp'
+
+const props = defineProps({
+  claro: { type: Boolean, default: false }, // fondo oscuro detrás del logo
+  tamano: { type: Number, default: 30 }, // tamaño de referencia (el logo mide 1,7 veces de alto)
+  texto: { type: String, default: 'CanchaYa' } // texto alternativo
 })
+const alto = computed(() => Math.round(props.tamano * 1.7))
+const ancho = computed(() => Math.round(alto.value * (props.claro ? 1.6 : 1.61)))
 </script>
 
 <template>
-  <span class="marca" :class="{ claro }">
-    <svg :width="tamano" :height="tamano" viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#15803D" />
-      <rect x="6" y="8" width="20" height="16" rx="2" fill="none" stroke="#fff" stroke-width="2" />
-      <path d="M16 8v16" stroke="#fff" stroke-width="2" />
-      <circle cx="16" cy="16" r="3.2" fill="none" stroke="#B7E34A" stroke-width="2" />
-    </svg>
-    <span v-if="!soloIcono" class="nombre">CanchaYa</span>
-  </span>
+  <img
+    class="marca"
+    :src="claro ? logoSinFondo : logo"
+    :alt="texto"
+    :width="ancho"
+    :height="alto"
+    decoding="async"
+  >
 </template>
 
 <style scoped>
-.marca { display: inline-flex; align-items: center; gap: 10px; }
-.nombre { font-family: var(--fuente-titulos); font-weight: 700; font-size: 21px; color: var(--pizarra); letter-spacing: -0.01em; }
-.claro .nombre { color: #fff; }
+.marca { display: block; height: auto; max-width: 100%; }
 </style>

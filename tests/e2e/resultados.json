@@ -1,193 +1,193 @@
 {
- "fecha": "2026-11-27T12:52:13.163Z",
- "dia_prueba": "2026-12-03",
- "resultados": [
-  {
-   "codigo": "CP01",
-   "funcionalidad": "Catálogo con filtros y orden (RF04)",
-   "modulo": "Catálogo",
-   "previas": "Visitante sin sesión; datos de prueba cargados.",
-   "pasos": "Abrir Canchas; filtrar por deporte «Pádel»; ordenar por precio de mayor a menor.",
-   "esperado": "9 canchas sin filtro; 3 de pádel; la primera es la más cara ($ 18.000).",
-   "obtenido": "9 canchas (carga en 2.1 s); 3 de pádel; primera: $ 18.000.",
-   "estado": "Aprobada",
-   "segundos": 4.1
-  },
-  {
-   "codigo": "CP02",
-   "funcionalidad": "Validaciones del registro (RF01)",
-   "modulo": "Acceso",
-   "previas": "Visitante sin sesión.",
-   "pasos": "Abrir Crear cuenta; enviar vacío; completar con correo inválido y teléfono corto; después con un correo ya registrado.",
-   "esperado": "Mensajes debajo de cada campo obligatorio; formato inválido marcado; correo repetido: «Ya existe una cuenta con ese correo».",
-   "obtenido": "6 campos marcados al enviar vacío; teléfono y correo inválidos avisados; correo repetido rechazado.",
-   "estado": "Aprobada",
-   "segundos": 3.7
-  },
-  {
-   "codigo": "CP03",
-   "funcionalidad": "Inicio de sesión: credenciales y cuenta desactivada (RF02, RN12)",
-   "modulo": "Acceso",
-   "previas": "Cuentas de prueba creadas; carlos.medina@correo.com desactivada.",
-   "pasos": "Ingresar con contraseña incorrecta; ingresar como Carlos; ingresar como Diego.",
-   "esperado": "«Correo o contraseña incorrectos»; «Tu cuenta está desactivada»; Diego entra a la Agenda del día.",
-   "obtenido": "Mensajes correctos en los dos casos; Diego ve la Agenda del día.",
-   "estado": "Aprobada",
-   "segundos": 4.7
-  },
-  {
-   "codigo": "CP04",
-   "funcionalidad": "Reserva en línea completa (RF05, RF06, RN03)",
-   "modulo": "Reservas",
-   "previas": "Martina con sesión; la Cancha 1 de El Potrero libre el 2026-12-03 de 15 a 16.",
-   "pasos": "Abrir la cancha; elegir el día; tocar el turno de las 15:00 (marca 1 h); Continuar; Confirmar reserva; ir a Mis reservas.",
-   "esperado": "Aviso «Reserva creada»; en Mis reservas aparece Pendiente, de 15:00 a 16:00, total $ 20.000.",
-   "obtenido": "Reserva creada y listada como Pendiente, $ 20.000. Turnos cargados en 2.5 s.",
-   "estado": "Aprobada",
-   "segundos": 9.3
-  },
-  {
-   "codigo": "CP05",
-   "funcionalidad": "Doble reserva del mismo turno (RF07, RNF04)",
-   "modulo": "Reservas",
-   "previas": "La reserva de CP04 existe.",
-   "pasos": "Juan abre directamente la confirmación del mismo horario (como si lo hubiera elegido antes) y confirma.",
-   "esperado": "«El horario elegido ya está ocupado» con el botón Elegir otro horario; no se crea la reserva.",
-   "obtenido": "La base rechazó la segunda reserva y la pantalla ofrece elegir otro horario.",
-   "estado": "Aprobada",
-   "segundos": 4.4
-  },
-  {
-   "codigo": "CP06",
-   "funcionalidad": "Agenda en tiempo real (RF10, RF19, RNF06)",
-   "modulo": "Agenda",
-   "previas": "Diego con la agenda del día de prueba abierta en una pestaña.",
-   "pasos": "En otra sesión, Ana reserva de 17 a 18 la misma cancha; sin recargar, mirar la agenda de Diego.",
-   "esperado": "La reserva de Ana aparece en la agenda en menos de 5 segundos.",
-   "obtenido": "La reserva apareció sola en 2.3 s, sin recargar.",
-   "estado": "Aprobada",
-   "segundos": 12.7
-  },
-  {
-   "codigo": "CP07",
-   "funcionalidad": "Confirmar reserva y registrar seña; el cliente lo ve (RF11, RF13, RF09)",
-   "modulo": "Agenda / Mis reservas",
-   "previas": "Reserva Pendiente de Martina (CP04). Martina con Mis reservas abierto en otra sesión.",
-   "pasos": "Diego elige la reserva en la agenda, la confirma (acepta la confirmación) y registra una seña de $ 5.000 en efectivo.",
-   "esperado": "Estado Confirmada y saldo $ 15.000 en la agenda; en Mis reservas de Martina se actualiza solo a Confirmada, pagado $ 5.000.",
-   "obtenido": "Confirmada y seña registrada (saldo $ 15.000). Mis reservas de Martina se actualizó sola en 0.8 s.",
-   "estado": "Aprobada",
-   "segundos": 10.9
-  },
-  {
-   "codigo": "CP08",
-   "funcionalidad": "Pago mayor al saldo (RN06)",
-   "modulo": "Pagos",
-   "previas": "Reserva de CP07 con saldo $ 15.000.",
-   "pasos": "Diego abre Registrar pago e ingresa $ 20.000.",
-   "esperado": "No se guarda; mensaje «El monto no puede superar el saldo ($15.000)» debajo del campo.",
-   "obtenido": "Rechazado antes de enviar: «El monto no puede superar el saldo ($15.000).».",
-   "estado": "Aprobada",
-   "segundos": 3.4
-  },
-  {
-   "codigo": "CP09",
-   "funcionalidad": "Bloqueo de horario sobre reservas y libre (RF17, RN10)",
-   "modulo": "Bloqueos",
-   "previas": "Reservas de Martina (15–16) y Ana (17–18) el 2026-12-03.",
-   "pasos": "Diego crea un bloqueo de 14 a 18 (encima de las reservas); después uno de 19 a 21; el visitante mira el calendario; Diego lo quita.",
-   "esperado": "El primero se rechaza y lista las 2 reservas afectadas; el segundo se guarda y el visitante ve «Bloqueado» sin el motivo; al quitarlo, el turno vuelve a estar libre en el calendario del visitante en menos de 5 s (RNF06).",
-   "obtenido": "Rechazado con 2 reservas listadas; el bloqueo libre se guardó, el visitante lo vio sin motivo y al quitarlo el turno volvió a Libre sin recargar en 0.8 s.",
-   "estado": "Aprobada",
-   "segundos": 8.8
-  },
-  {
-   "codigo": "CP10",
-   "funcionalidad": "Cancelación por el cliente con confirmación (RF08, RN04)",
-   "modulo": "Mis reservas",
-   "previas": "Reserva de Martina (CP04), faltan más de 12 h.",
-   "pasos": "Martina toca Cancelar; en el cuadro de confirmación elige «Sí, cancelar»; el visitante mira el calendario.",
-   "esperado": "Aviso «Reserva cancelada»; la reserva pasa al historial como Cancelada; el turno de las 15:00 vuelve a estar libre.",
-   "obtenido": "Cancelada con confirmación previa; figura en el historial y el turno quedó libre.",
-   "estado": "Aprobada",
-   "segundos": 7.2
-  },
-  {
-   "codigo": "CP11",
-   "funcionalidad": "ABM de canchas: alta, edición y baja lógica (RF15, RF16, RN09)",
-   "modulo": "Administración",
-   "previas": "Laura (administradora) con sesión.",
-   "pasos": "Crear una cancha en Polideportivo Sur con precio $ 21.000; verla en el catálogo; editar el precio a $ 22.000; desactivarla aceptando la confirmación.",
-   "esperado": "Aviso «Cancha creada»; aparece en el catálogo; el precio cambia; al desactivarla pide confirmación y deja de verse en el catálogo.",
-   "obtenido": "Creada, visible en el catálogo, precio actualizado y desactivada con confirmación (ya no se ve).",
-   "estado": "Aprobada",
-   "segundos": 20.3
-  },
-  {
-   "codigo": "CP12",
-   "funcionalidad": "Usuarios: búsqueda, orden y confirmación de cambios (RF18)",
-   "modulo": "Administración",
-   "previas": "Laura con sesión.",
-   "pasos": "Buscar «ruiz»; ordenar por rol; editar a Ana, ponerla como Encargado de Club Norte y en la confirmación elegir Volver.",
-   "esperado": "Aparece solo Ana Ruiz; la confirmación describe el cambio; al volver no se guarda nada.",
-   "obtenido": "Búsqueda con 1 resultado; la confirmación describe el cambio de rol; al volver, Ana sigue como Cliente.",
-   "estado": "Aprobada",
-   "segundos": 5.3
-  },
-  {
-   "codigo": "CP13",
-   "funcionalidad": "Rutas protegidas por rol (RF03)",
-   "modulo": "Navegación",
-   "previas": "Sin sesión y con sesión de cliente.",
-   "pasos": "Como visitante abrir /panel; como Martina abrir /admin y /panel.",
-   "esperado": "El visitante va a Iniciar sesión; Martina ve «Acceso denegado» en las dos.",
-   "obtenido": "Visitante redirigido a Iniciar sesión; cliente redirigido a Acceso denegado.",
-   "estado": "Aprobada",
-   "segundos": 2.7
-  },
-  {
-   "codigo": "CP14",
-   "funcionalidad": "RLS desde el navegador: el cliente no lee datos ajenos (RNF02)",
-   "modulo": "Seguridad",
-   "previas": "Martina con sesión.",
-   "pasos": "Con el token de Martina, pedir a la API todas las reservas, todos los perfiles y todos los pagos, e intentar confirmar una reserva ajena.",
-   "esperado": "Solo vuelven sus reservas, su perfil y sus pagos; la modificación ajena no afecta filas.",
-   "obtenido": "1 perfil (el suyo), 7 reservas propias, 5 pagos propios; la reserva de Juan no se modificó (0 filas).",
-   "estado": "Aprobada",
-   "segundos": 3.3
-  },
-  {
-   "codigo": "CP15",
-   "funcionalidad": "Diseño adaptable en el celular (RNF07)",
-   "modulo": "Interfaz",
-   "previas": "Pantalla de 390 × 844 px.",
-   "pasos": "Recorrer Inicio, Catálogo, Cancha, Mis reservas (Martina) y Agenda (Diego) en el celular.",
-   "esperado": "Sin desplazamiento horizontal; menú inferior visible para el personal; botón de continuar fijo abajo en la cancha.",
-   "obtenido": "5 pantallas sin desplazamiento horizontal; menú inferior visible en la agenda.",
-   "estado": "Aprobada",
-   "segundos": 16
-  },
-  {
-   "codigo": "CP16",
-   "funcionalidad": "Reportes de ocupación por cancha y por franja horaria (RF20, RF21)",
-   "modulo": "Reportes",
-   "previas": "Laura con sesión; datos de prueba de los últimos días.",
-   "pasos": "Abrir Reportes con «Últimos 7 días»; ordenar por ingresos; revisar el mapa por día y franja.",
-   "esperado": "Indicadores con totales; tabla por cancha ordenable; mapa de 7 días × 3 franjas con porcentajes.",
-   "obtenido": "Mapa con 7 días × 3 franjas; ordenado por ingresos, primero: Fútbol 5 – Cancha 1.",
-   "estado": "Aprobada",
-   "segundos": 3.7
-  },
-  {
-   "codigo": "CP17",
-   "funcionalidad": "Cierre de sesión y sesión persistente (RF02)",
-   "modulo": "Acceso",
-   "previas": "Martina con sesión.",
-   "pasos": "Recargar la página; después Cerrar sesión desde el menú de cuenta; intentar volver a Mis reservas.",
-   "esperado": "Tras recargar sigue con sesión; al cerrar, aviso «Cerraste sesión» y Mis reservas pide ingresar.",
-   "obtenido": "La sesión sobrevivió a la recarga; al cerrarla se avisó y la ruta privada volvió a pedir ingreso.",
-   "estado": "Aprobada",
-   "segundos": 3.4
-  }
- ]
+  "fecha": "2026-12-01T09:30:03.219Z",
+  "dia_prueba": "2026-12-07",
+  "resultados": [
+    {
+      "codigo": "CP01",
+      "funcionalidad": "Catálogo con filtros y orden (RF04)",
+      "modulo": "Catálogo",
+      "previas": "Visitante sin sesión; datos de prueba cargados.",
+      "pasos": "Abrir Canchas; filtrar por deporte «Pádel»; ordenar por precio de mayor a menor.",
+      "esperado": "9 canchas sin filtro; 3 de pádel; la primera es la más cara ($ 18.000).",
+      "obtenido": "9 canchas (carga en 1.6 s); 3 de pádel; primera: $ 18.000.",
+      "estado": "Aprobada",
+      "segundos": 3.6
+    },
+    {
+      "codigo": "CP02",
+      "funcionalidad": "Validaciones del registro (RF01)",
+      "modulo": "Acceso",
+      "previas": "Visitante sin sesión.",
+      "pasos": "Abrir Crear cuenta; enviar vacío; completar con correo inválido y teléfono corto; después con un correo ya registrado.",
+      "esperado": "Mensajes debajo de cada campo obligatorio; formato inválido marcado; correo repetido: «Ya existe una cuenta con ese correo».",
+      "obtenido": "6 campos marcados al enviar vacío; teléfono y correo inválidos avisados; correo repetido rechazado.",
+      "estado": "Aprobada",
+      "segundos": 3.7
+    },
+    {
+      "codigo": "CP03",
+      "funcionalidad": "Inicio de sesión: credenciales y cuenta desactivada (RF02, RN12)",
+      "modulo": "Acceso",
+      "previas": "Cuentas de prueba creadas; carlos.medina@correo.com desactivada.",
+      "pasos": "Ingresar con contraseña incorrecta; ingresar como Carlos; ingresar como Diego.",
+      "esperado": "«Correo o contraseña incorrectos»; «Tu cuenta está desactivada»; Diego entra a la Agenda del día.",
+      "obtenido": "Mensajes correctos en los dos casos; Diego ve la Agenda del día.",
+      "estado": "Aprobada",
+      "segundos": 5.1
+    },
+    {
+      "codigo": "CP04",
+      "funcionalidad": "Reserva en línea completa (RF05, RF06, RN03)",
+      "modulo": "Reservas",
+      "previas": "Martina con sesión; la Cancha 1 de El Potrero libre el 2026-12-07 de 15 a 16.",
+      "pasos": "Abrir la cancha; elegir el día; tocar el turno de las 15:00 (marca 1 h); Continuar; Confirmar reserva; ir a Mis reservas.",
+      "esperado": "Aviso «Reserva creada»; en Mis reservas aparece Pendiente, de 15:00 a 16:00, total $ 20.000.",
+      "obtenido": "Reserva creada y listada como Pendiente, $ 20.000. Turnos cargados en 2.0 s.",
+      "estado": "Aprobada",
+      "segundos": 7.4
+    },
+    {
+      "codigo": "CP05",
+      "funcionalidad": "Doble reserva del mismo turno (RF07, RNF04)",
+      "modulo": "Reservas",
+      "previas": "La reserva de CP04 existe.",
+      "pasos": "Juan abre directamente la confirmación del mismo horario (como si lo hubiera elegido antes) y confirma.",
+      "esperado": "«El horario elegido ya está ocupado» con el botón Elegir otro horario; no se crea la reserva.",
+      "obtenido": "La base rechazó la segunda reserva y la pantalla ofrece elegir otro horario.",
+      "estado": "Aprobada",
+      "segundos": 3.4
+    },
+    {
+      "codigo": "CP06",
+      "funcionalidad": "Agenda en tiempo real (RF10, RF19, RNF06)",
+      "modulo": "Agenda",
+      "previas": "Diego con la agenda del día de prueba abierta en una pestaña.",
+      "pasos": "En otra sesión, Ana reserva de 17 a 18 la misma cancha; sin recargar, mirar la agenda de Diego.",
+      "esperado": "La reserva de Ana aparece en la agenda en menos de 5 segundos.",
+      "obtenido": "La reserva apareció sola en 2.3 s, sin recargar.",
+      "estado": "Aprobada",
+      "segundos": 10.2
+    },
+    {
+      "codigo": "CP07",
+      "funcionalidad": "Confirmar reserva y registrar seña; el cliente lo ve (RF11, RF13, RF09)",
+      "modulo": "Agenda / Mis reservas",
+      "previas": "Reserva Pendiente de Martina (CP04). Martina con Mis reservas abierto en otra sesión.",
+      "pasos": "Diego elige la reserva en la agenda, la confirma (acepta la confirmación) y registra una seña de $ 5.000 en efectivo.",
+      "esperado": "Estado Confirmada y saldo $ 15.000 en la agenda; en Mis reservas de Martina se actualiza solo a Confirmada, pagado $ 5.000.",
+      "obtenido": "Confirmada y seña registrada (saldo $ 15.000). Mis reservas de Martina se actualizó sola en 0.2 s.",
+      "estado": "Aprobada",
+      "segundos": 10.7
+    },
+    {
+      "codigo": "CP08",
+      "funcionalidad": "Pago mayor al saldo (RN06)",
+      "modulo": "Pagos",
+      "previas": "Reserva de CP07 con saldo $ 15.000.",
+      "pasos": "Diego abre Registrar pago e ingresa $ 20.000.",
+      "esperado": "No se guarda; mensaje «El monto no puede superar el saldo ($15.000)» debajo del campo.",
+      "obtenido": "Rechazado antes de enviar: «El monto no puede superar el saldo ($15.000).».",
+      "estado": "Aprobada",
+      "segundos": 4.4
+    },
+    {
+      "codigo": "CP09",
+      "funcionalidad": "Bloqueo de horario sobre reservas y libre (RF17, RN10)",
+      "modulo": "Bloqueos",
+      "previas": "Reservas de Martina (15–16) y Ana (17–18) el 2026-12-07.",
+      "pasos": "Diego crea un bloqueo de 14 a 18 (encima de las reservas); después uno de 19 a 21; el visitante mira el calendario; Diego lo quita.",
+      "esperado": "El primero se rechaza y lista las 2 reservas afectadas; el segundo se guarda y el visitante ve «Bloqueado» sin el motivo; al quitarlo, el turno vuelve a estar libre en el calendario del visitante en menos de 5 s (RNF06).",
+      "obtenido": "Rechazado con 2 reservas listadas; el bloqueo libre se guardó, el visitante lo vio sin motivo y al quitarlo el turno volvió a Libre sin recargar en 0.8 s.",
+      "estado": "Aprobada",
+      "segundos": 9
+    },
+    {
+      "codigo": "CP10",
+      "funcionalidad": "Cancelación por el cliente con confirmación (RF08, RN04)",
+      "modulo": "Mis reservas",
+      "previas": "Reserva de Martina (CP04), faltan más de 12 h.",
+      "pasos": "Martina toca Cancelar; en el cuadro de confirmación elige «Sí, cancelar»; el visitante mira el calendario.",
+      "esperado": "Aviso «Reserva cancelada»; la reserva pasa al historial como Cancelada; el turno de las 15:00 vuelve a estar libre.",
+      "obtenido": "Cancelada con confirmación previa; figura en el historial y el turno quedó libre.",
+      "estado": "Aprobada",
+      "segundos": 7
+    },
+    {
+      "codigo": "CP11",
+      "funcionalidad": "ABM de canchas: alta, edición y baja lógica (RF15, RF16, RN09)",
+      "modulo": "Administración",
+      "previas": "Laura (administradora) con sesión.",
+      "pasos": "Crear una cancha en Polideportivo Sur con precio $ 21.000; verla en el catálogo; editar el precio a $ 22.000; desactivarla aceptando la confirmación.",
+      "esperado": "Aviso «Cancha creada»; aparece en el catálogo; el precio cambia; al desactivarla pide confirmación y deja de verse en el catálogo.",
+      "obtenido": "Creada, visible en el catálogo, precio actualizado y desactivada con confirmación (ya no se ve).",
+      "estado": "Aprobada",
+      "segundos": 20
+    },
+    {
+      "codigo": "CP12",
+      "funcionalidad": "Usuarios: búsqueda, orden y confirmación de cambios (RF18)",
+      "modulo": "Administración",
+      "previas": "Laura con sesión.",
+      "pasos": "Buscar «ruiz»; ordenar por rol; editar a Ana, ponerla como Encargado de Club Norte y en la confirmación elegir Volver.",
+      "esperado": "Aparece solo Ana Ruiz; la confirmación describe el cambio; al volver no se guarda nada.",
+      "obtenido": "Búsqueda con 1 resultado; la confirmación describe el cambio de rol; al volver, Ana sigue como Cliente.",
+      "estado": "Aprobada",
+      "segundos": 6.2
+    },
+    {
+      "codigo": "CP13",
+      "funcionalidad": "Rutas protegidas por rol (RF03)",
+      "modulo": "Navegación",
+      "previas": "Sin sesión y con sesión de cliente.",
+      "pasos": "Como visitante abrir /panel; como Martina abrir /admin y /panel.",
+      "esperado": "El visitante va a Iniciar sesión; Martina ve «Acceso denegado» en las dos.",
+      "obtenido": "Visitante redirigido a Iniciar sesión; cliente redirigido a Acceso denegado.",
+      "estado": "Aprobada",
+      "segundos": 2.4
+    },
+    {
+      "codigo": "CP14",
+      "funcionalidad": "RLS desde el navegador: el cliente no lee datos ajenos (RNF02)",
+      "modulo": "Seguridad",
+      "previas": "Martina con sesión.",
+      "pasos": "Con el token de Martina, pedir a la API todas las reservas, todos los perfiles y todos los pagos, e intentar confirmar una reserva ajena.",
+      "esperado": "Solo vuelven sus reservas, su perfil y sus pagos; la modificación ajena no afecta filas.",
+      "obtenido": "1 perfil (el suyo), 7 reservas propias, 5 pagos propios; la reserva de Juan no se modificó (0 filas).",
+      "estado": "Aprobada",
+      "segundos": 4.6
+    },
+    {
+      "codigo": "CP15",
+      "funcionalidad": "Diseño adaptable en el celular (RNF07)",
+      "modulo": "Interfaz",
+      "previas": "Pantalla de 390 × 844 px.",
+      "pasos": "Recorrer Inicio, Catálogo, Cancha, Mis reservas (Martina) y Agenda (Diego) en el celular.",
+      "esperado": "Sin desplazamiento horizontal; menú inferior visible para el personal; botón de continuar fijo abajo en la cancha.",
+      "obtenido": "5 pantallas sin desplazamiento horizontal; menú inferior visible en la agenda.",
+      "estado": "Aprobada",
+      "segundos": 16.5
+    },
+    {
+      "codigo": "CP16",
+      "funcionalidad": "Reportes de ocupación por cancha y por franja horaria (RF20, RF21)",
+      "modulo": "Reportes",
+      "previas": "Laura con sesión; datos de prueba de los últimos días.",
+      "pasos": "Abrir Reportes con «Últimos 7 días»; ordenar por ingresos; revisar el mapa por día y franja.",
+      "esperado": "Indicadores con totales; tabla por cancha ordenable; mapa de 7 días × 3 franjas con porcentajes.",
+      "obtenido": "Mapa con 7 días × 3 franjas; ordenado por ingresos, primero: Fútbol 5 – Cancha 1.",
+      "estado": "Aprobada",
+      "segundos": 3.7
+    },
+    {
+      "codigo": "CP17",
+      "funcionalidad": "Cierre de sesión y sesión persistente (RF02)",
+      "modulo": "Acceso",
+      "previas": "Martina con sesión.",
+      "pasos": "Recargar la página; después Cerrar sesión desde el menú de cuenta; intentar volver a Mis reservas.",
+      "esperado": "Tras recargar sigue con sesión; al cerrar, aviso «Cerraste sesión» y Mis reservas pide ingresar.",
+      "obtenido": "La sesión sobrevivió a la recarga; al cerrarla se avisó y la ruta privada volvió a pedir ingreso.",
+      "estado": "Aprobada",
+      "segundos": 3.3
+    }
+  ]
 }

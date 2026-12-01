@@ -2,6 +2,7 @@
 // S01 · Inicio: presentación, buscador y canchas con turnos libres hoy
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import logoSinFondo from '@/assets/marca/logo-transparente.webp'
 import BaseSelect from '@/components/base/BaseSelect.vue'
 import BaseInput from '@/components/base/BaseInput.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
@@ -76,12 +77,7 @@ function buscar () {
 <template>
   <div>
     <section class="hero">
-      <svg class="lineas" viewBox="0 0 520 340" aria-hidden="true">
-        <g fill="none" stroke="#B7E34A" stroke-width="3">
-          <rect x="10" y="10" width="500" height="320" rx="6" /><path d="M260 10v320" /><circle cx="260" cy="170" r="54" />
-          <rect x="10" y="100" width="70" height="140" /><rect x="440" y="100" width="70" height="140" />
-        </g>
-      </svg>
+      <img class="logo-hero" :src="logoSinFondo" alt="" width="520" height="306">
       <div class="contenedor interior">
         <span class="etiqueta-hero"><BaseIcon nombre="sun" :tamano="14" />{{ deportes.length ? deportes.join(' · ') : 'Fútbol · Pádel · Tenis' }}</span>
         <h1>Reservá tu cancha en minutos</h1>
@@ -129,7 +125,7 @@ function buscar () {
   background-color: var(--pizarra);
   background-image: linear-gradient(90deg, #0f2a3d 45%, rgba(15, 42, 61, .8)), repeating-linear-gradient(90deg, #14532d 0 60px, #166534 60px 120px);
 }
-.lineas { position: absolute; right: 30px; top: 24px; width: 520px; opacity: .3; pointer-events: none; }
+.logo-hero { position: absolute; right: max(40px, calc((100% - var(--ancho-max)) / 2 + 40px)); top: 22px; width: min(27vw, 330px); height: auto; pointer-events: none; }
 .interior { position: relative; }
 .etiqueta-hero { display: inline-flex; align-items: center; gap: 6px; background: var(--lima); color: var(--pizarra); font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
 h1 { color: #fff; font-size: clamp(32px, 5vw, 46px); margin-top: 14px; max-width: 640px; line-height: 1.1; }
@@ -150,7 +146,7 @@ h1 { color: #fff; font-size: clamp(32px, 5vw, 46px); margin-top: 14px; max-width
 .circulo { width: 46px; height: 46px; border-radius: 50%; background: var(--verde-claro); color: var(--verde); display: flex; align-items: center; justify-content: center; flex: none; }
 @media (max-width: 1023px) {
   .buscador { grid-template-columns: 1fr 1fr; }
-  .lineas { display: none; }
+  .logo-hero { display: none; }
 }
 @media (max-width: 639px) {
   .hero { padding: 32px 0 28px; }

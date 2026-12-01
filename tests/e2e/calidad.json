@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-27T12:52:33.295Z",
+  "fecha": "2026-12-01T09:30:03.714Z",
   "accesibilidad": [
     {
       "pantalla": "Inicio",
@@ -277,44 +277,44 @@
   "rendimiento": [
     {
       "pantalla": "Inicio",
-      "promedioMs": 279,
-      "maximoMs": 327,
+      "promedioMs": 260,
+      "maximoMs": 316,
       "consultas": 9
     },
     {
       "pantalla": "Catálogo",
-      "promedioMs": 967,
-      "maximoMs": 998,
+      "promedioMs": 1166,
+      "maximoMs": 1468,
       "consultas": 3
     },
     {
       "pantalla": "Calendario de una cancha (RNF06: < 2 s)",
-      "promedioMs": 975,
-      "maximoMs": 1030,
+      "promedioMs": 1334,
+      "maximoMs": 1510,
       "consultas": 3
     },
     {
       "pantalla": "Mis reservas",
-      "promedioMs": 433,
-      "maximoMs": 446,
+      "promedioMs": 776,
+      "maximoMs": 943,
       "consultas": 3
     },
     {
       "pantalla": "Agenda del día",
-      "promedioMs": 1783,
-      "maximoMs": 2470,
+      "promedioMs": 1953,
+      "maximoMs": 1965,
       "consultas": 6
     },
     {
       "pantalla": "Panel de administración",
-      "promedioMs": 1440,
-      "maximoMs": 1467,
+      "promedioMs": 1456,
+      "maximoMs": 1472,
       "consultas": 7
     },
     {
       "pantalla": "Reportes",
-      "promedioMs": 1436,
-      "maximoMs": 1445,
+      "promedioMs": 1463,
+      "maximoMs": 1517,
       "consultas": 4
     }
   ],
