@@ -1,0 +1,1 @@
+import{v as f}from"./validaciones-B3Fq8TSd.js";import{v as l}from"./index-B4wZks4O.js";function e(v,i,u){const n=a=>f(v,{[a]:i[a]}).errores[a];return l(v,()=>{for(const a of Object.keys(u.value))u.value[a]&&i[a]&&!n(a)&&(u.value={...u.value,[a]:""})}),a=>{const t=n(a);t&&(u.value={...u.value,[a]:t})}}export{e as u};

@@ -1,0 +1,1 @@
+import{i as u}from"./index-B4wZks4O.js";function l({inicial:i=!0}={}){const a=u(i),t=u("");let e=0;async function o(s,{silenciosa:c=!1}={}){const r=++e;c||(a.value=!0),t.value="";try{return await s(()=>r===e),r===e}catch(n){return r===e&&(t.value=n.message||"Ocurrió un error inesperado."),!1}finally{r===e&&(a.value=!1)}}return{cargando:a,error:t,ejecutar:o}}export{l as u};
