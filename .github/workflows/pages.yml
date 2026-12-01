@@ -5,10 +5,13 @@
 # (Settings › Pages › Deploy from a branch › gh-pages / root).
 name: Publicar en GitHub Pages
 
+# Por ahora se ejecuta solo a mano (pestaña Actions › Run workflow): la cuenta
+# de GitHub tiene GitHub Actions bloqueado por un aviso de facturación.
+# Cuando se resuelva, volver a agregar los disparadores automáticos.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+  # push:
+  #   branches: [main]
 
 permissions:
   contents: write

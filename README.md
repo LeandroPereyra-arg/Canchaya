@@ -36,7 +36,7 @@ Si falta `.env.local`, la app abre igual y muestra un aviso arriba en vez de fal
 
 ## Publicación
 
-El repositorio tiene dos flujos de GitHub Actions (`.github/workflows/`):
+El repositorio tiene dos flujos de GitHub Actions (`.github/workflows/`) (por ahora se ejecutan solo a mano desde la pestaña *Actions*, porque la cuenta tiene GitHub Actions bloqueado por un aviso de facturación; la app publicada se actualiza subiendo la versión compilada a la rama `gh-pages`):
 
 - **Pruebas y compilación** (`ci.yml`): en cada push corre `npm test` y `npm run build`.
 - **Publicar en GitHub Pages** (`pages.yml`): en cada push a `main` compila la app y la deja en la rama `gh-pages`, que GitHub Pages sirve en `https://<usuario>.github.io/<repositorio>/` (*Settings › Pages › Deploy from a branch › gh-pages*). La configuración pública de Supabase está en `.env.production`; la dirección publicada tiene que figurar en Supabase › *Authentication › URL Configuration*.
